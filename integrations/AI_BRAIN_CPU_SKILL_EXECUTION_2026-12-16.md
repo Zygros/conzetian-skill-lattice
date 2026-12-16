@@ -27,9 +27,9 @@ Package the Conzetian AI-Brain CPU as a portable, runnable skill that Frontier A
 
 ## Verification actually completed
 
-- GitHub Actions push run **#49831330477**: success.
-- GitHub Actions pull-request run **#49831342760**: success.
-- Both runs report **42 passed, 0 failed** in 0.46 seconds (push) and 0.44 seconds (pull request).
+- GitHub Actions push run **#49831617852**: success.
+- GitHub Actions pull-request run **#49831539976**: success.
+- Both runs report **42 passed, 0 failed** in 0.62 seconds (latest push) and 0.38 seconds (pull request on the immediately preceding code-identical commit).
 - Python compileall passed.
 - Configured language checks passed/skipped where no project manifests applied.
 - Configured secret-pattern scan passed; this is not a full security audit.
