@@ -111,11 +111,11 @@ From the repository root:
 
 ```bash
 python skills/ai-brain-cpu/runner.py --adapter /absolute/path/to/ai-brain-cpu-adapter health
-python skills/ai-brain-cpu/runner.py --adapter /absolute/path/to/ai-brain-cpu-adapter execute --payload-file workload.json --timeout 10 --max-instructions 100000
-python skills/ai-brain-cpu/runner.py --adapter /absolute/path/to/ai-brain-cpu-adapter benchmark --payload-file benchmark.json --timeout 30 --max-instructions 1000000
+python skills/ai-brain-cpu/runner.py --adapter python --adapter-arg /absolute/path/to/adapter.py execute --payload-file workload.json --timeout 10 --max-instructions 100000
+python skills/ai-brain-cpu/runner.py --adapter python --adapter-arg /absolute/path/to/adapter.py benchmark --payload-file benchmark.json --timeout 30 --max-instructions 1000000
 ```
 
-The adapter path must be an explicit executable or script. Do not use a shell string, `shell=True`, or interpolate untrusted input into a command. Keep API keys and provider credentials outside workload files and process arguments.
+The adapter must be an explicit executable. For an interpreter-based adapter, set `--adapter python --adapter-arg /absolute/path/to/adapter.py`. Additional fixed arguments use repeated `--adapter-arg` flags. The runner never invokes a shell. It passes only a small environment allowlist and does not inherit cloud/API credentials. Keep credentials outside workload files and process arguments.
 
 ## Agent execution procedure
 
