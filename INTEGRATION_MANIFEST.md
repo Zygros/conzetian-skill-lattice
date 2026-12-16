@@ -88,3 +88,8 @@ The additions are on branch `feat/conzetian-htc-convergence-20261216`. The harde
 ## Opportunity Scout Register — 2026-12-15
 
 12. `integrations/OPPORTUNITY_SCOUT_2026-12-15.md` — dated official-source opportunity register for Mozilla Foundation, Merry Shipmas, Fireworks Ultra-fast Buildathon, Atlassian Codegeist, Sign-Speak IRIS 5, and Twilio Voice AI. Eligibility, deadlines, project-fit hypotheses, and owner-approval boundaries are recorded separately from any submission claim.
+
+
+## Cascade Execution Report — 2026-12-15/16
+
+13. `integrations/CONZETIAN_CASCADE_EXECUTION_REPORT_2026-12-15.md` — consolidated branch-level repairs, commit references, hosted CI evidence, HTC results, opportunity scouting, and deployment boundaries.
