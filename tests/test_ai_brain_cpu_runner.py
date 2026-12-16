@@ -6,8 +6,8 @@ import os
 import sys
 import tempfile
 import unittest
-from unittest import mock
 from pathlib import Path
+from unittest import mock
 
 RUNNER_PATH = Path(__file__).resolve().parents[1] / "skills" / "ai-brain-cpu" / "runner.py"
 SPEC = importlib.util.spec_from_file_location("conzetian_ai_brain_cpu_runner", RUNNER_PATH)
@@ -25,11 +25,16 @@ class RunnerContractTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.adapter = Path(self.temp.name) / "adapter.py"
         self.adapter.write_text(
-            "import json,sys\\n"
-            "r=json.load(sys.stdin)\\n"
-            "print(json.dumps({'protocol':r['protocol'],'request_id':r['request_id'],"
-            "'ok':True,'backend':'test-adapter','capabilities':['health','execute'],"
-            "'result':{'completed':True},'receipt':{'source_commit':None}}))\\n",
+            """\
+import json, sys
+r = json.load(sys.stdin)
+print(json.dumps({
+    "protocol": r["protocol"], "request_id": r["request_id"],
+    "ok": True, "backend": "test-adapter",
+    "capabilities": ["health", "execute"],
+    "result": {"completed": True}, "receipt": {"source_commit": None}
+}))
+""",
             encoding="utf-8",
         )
 
@@ -59,46 +64,59 @@ class RunnerContractTests(unittest.TestCase):
 
     def test_rejects_wrong_request_id(self):
         self.adapter.write_text(
-            "import json\\nr=json.load(__import__('sys').stdin)\\n"
-            "r['request_id']='wrong'\\nr.update(ok=True,backend='fake',result={},receipt={})\\n"
-            "print(json.dumps(r))\\n", encoding="utf-8")
+            """\
+import json, sys
+r = json.load(sys.stdin)
+r["request_id"] = "wrong"
+r.update(ok=True, backend="fake", result={}, receipt={})
+print(json.dumps(r))
+""", encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "request_id mismatch"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
     def test_rejects_wrong_protocol(self):
         self.adapter.write_text(
-            "import json,sys\\nr=json.load(sys.stdin)\\nr['protocol']='wrong'\\n"
-            "r.update(ok=True,backend='fake',result={},receipt={})\\n"
-            "print(json.dumps(r))\\n", encoding="utf-8")
+            """\
+import json, sys
+r = json.load(sys.stdin)
+r["protocol"] = "wrong"
+r.update(ok=True, backend="fake", result={}, receipt={})
+print(json.dumps(r))
+""", encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "protocol mismatch"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
     def test_rejects_malformed_output(self):
-        self.adapter.write_text("print('not-json')\\n", encoding="utf-8")
+        self.adapter.write_text("print('not-json')\n", encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "not one valid JSON"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
     def test_rejects_adapter_failure(self):
         self.adapter.write_text(
-            "import json,sys\\nr=json.load(sys.stdin)\\n"
-            "print(json.dumps({'protocol':r['protocol'],'request_id':r['request_id'],"
-            "'ok':False,'error':'intentional test failure'}))\\n", encoding="utf-8")
+            """\
+import json, sys
+r = json.load(sys.stdin)
+print(json.dumps({
+    "protocol": r["protocol"], "request_id": r["request_id"],
+    "ok": False, "error": "intentional test failure"
+}))
+""", encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "intentional test failure"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
     def test_rejects_oversized_response(self):
-        self.adapter.write_text("print('x' * 256)\\n", encoding="utf-8")
+        self.adapter.write_text("print('x' * 256)\n", encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "exceeds max-output-bytes"):
             invoke([sys.executable, str(self.adapter)], self.request(128), 2)
 
     def test_enforces_outer_timeout(self):
-        self.adapter.write_text("import time\\ntime.sleep(1)\\n", encoding="utf-8")
+        self.adapter.write_text("import time\ntime.sleep(1)\n", encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "exceeded 0.1s timeout"):
             invoke([sys.executable, str(self.adapter)], self.request(), 0.1)
 
     def test_rejects_nonzero_exit(self):
         self.adapter.write_text(
-            "import sys\\nprint('adapter fault', file=sys.stderr)\\nsys.exit(7)\\n",
+            "import sys\nprint('adapter fault', file=sys.stderr)\nsys.exit(7)\n",
             encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "exited 7"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
@@ -106,18 +124,25 @@ class RunnerContractTests(unittest.TestCase):
     def test_cli_invokes_interpreter_adapter(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            code = runner.main(["--adapter", sys.executable, "--adapter-arg",
-                                str(self.adapter), "health"])
+            code = runner.main([
+                "--adapter", sys.executable,
+                "--adapter-arg", str(self.adapter),
+                "health",
+            ])
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(output.getvalue())["backend"], "test-adapter")
 
     def test_adapter_does_not_inherit_cloud_secret_variables(self):
         self.adapter.write_text(
-            "import json,os,sys\\nr=json.load(sys.stdin)\\n"
-            "assert 'OPENAI_API_KEY' not in os.environ\\n"
-            "print(json.dumps({'protocol':r['protocol'],'request_id':r['request_id'],"
-            "'ok':True,'backend':'isolated','result':{},'receipt':{}}))\\n",
-            encoding="utf-8")
+            """\
+import json, os, sys
+r = json.load(sys.stdin)
+assert "OPENAI_API_KEY" not in os.environ
+print(json.dumps({
+    "protocol": r["protocol"], "request_id": r["request_id"],
+    "ok": True, "backend": "isolated", "result": {}, "receipt": {}
+}))
+""", encoding="utf-8")
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-leak"}):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
