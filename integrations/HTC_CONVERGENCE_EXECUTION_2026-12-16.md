@@ -113,3 +113,20 @@ The new PR was created as draft PR #6. GitHub returned zero PR-event workflow ru
 8. Obtain authorized Google Drive connector/browser access before Drive inventory.
 9. Confirm competition registrations/submissions with organizer receipts; prepare, but do not submit, applications without per-door authorization.
 
+
+
+## Additional security repair — ConZy HTC shell guard
+
+A static review found that the original shell guard relied on command-name blacklists and `subprocess.run(..., shell=True)`. That design can be bypassed by shell metacharacters, nested interpreters, encoded commands, or alternate launchers. The original API also accepted a plain `approved=True` boolean as its destructive-action bypass; the function itself did not cryptographically or interactively prove a live human approval.
+
+A separate hardened local derivative was created; the source archive was not modified.
+
+- Replaced blacklist-plus-shell execution with exact read-only argv allowlisting and `shell=False`.
+- Rejects shell grammar/metacharacters, interpreters, encoded launchers, remote/network commands, destructive commands, and any boolean approval bypass.
+- Applies a bounded timeout and retains append-only shell receipts.
+- New guard regression suite: 8/8 PASS, including metacharacter, interpreter, encoded launcher, remote/network, destructive, approval-bypass, allowlist, and ledger-chain cases.
+- Re-ran the complete HTC demo with the hardened guard: 5 jobs completed, 38 ledger entries, chain valid; SSH, curl, and rm examples were refused; the safe `pwd` command passed.
+- This hardened HTC source remains a local derivative pending repository code review. It is not installed on the phone.
+
+The spreadsheet-runtime warmup warning also appears in this host's Python startup logs during several runs; it is external to the tested project scripts. Test suites themselves completed with their reported exit codes.
+
