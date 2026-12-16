@@ -266,3 +266,79 @@ This section is append-only. It records a fresh review of organizer pages and cu
 - No account creation, registration, application, agreement acceptance, API key issuance, credit request, payment, deployment, public release, event submission, personal-data disclosure, or credential change was performed.
 - No application or submission has been represented as registered, submitted, accepted or awarded.
 - The next safe preparation actions are: complete the Mozilla LOI outline without inventing applicant claims; verify the charitable funding route; prepare Codegeist Forge architecture/checklist; and obtain official clarification of Hack-Nation's application cutoff.
+
+
+## Newly discovered official programs — 2026-12-16 08:40 Pacific
+
+### NLnet CodeSupply — strongest new technical grant lead, conditional on European dimension
+
+- Current second call opened November 3, 2026. Deadline: **January 3, 2027, 12:00 CET (noon)**.
+- Grants: **EUR 5,000–50,000** per proposal. The programme reserves EUR 400,000 for auxiliary open-source projects; first proposals may request up to EUR 50,000, and the programme's lifetime cap per third party is EUR 60,000.
+- Individuals and organisations may apply. Project must be R&D, in English, and all software/hardware must be published under a recognised open-source licence; scientific outcomes must be open access.
+- Eligibility gate: project must have a strong European dimension. The straightforward route is a team with members in Horizon Europe-eligible countries receiving at least 60% of funds. Exceptional proposals from outside those areas may be considered if the proposer has unique technical expertise; this is not an entitlement and requires clarification with NLnet.
+- Best-fit proposal: open, interoperable metadata and evidence for software packages and Agent Skills—origin/provenance, declared licence, dependencies, vulnerability/quality references, build/test evidence and machine-readable audit records. Frame this as software supply-chain security and open metadata, not as a GenAI model-development grant.
+- Existing assets to assess: skill-lattice read-only adapter, AI-Brain CPU portable bridge contract, repository CI/evidence records. They are prior work; the funded proposal must define new R&D deliverables and must not claim the original CPU source is included.
+- Evaluation weights: technical excellence/feasibility 30%; relevance/impact/strategic potential 40%; cost effectiveness/value for money 30%; score must exceed 5/7 to progress.
+- Next action: determine whether a genuine European technical partner or eligible team member can lead/receive the required share, then prepare a scoped open-source metadata schema and work plan. Do not invent a partner or submit before resolving the geographic condition.
+- Official sources: https://nlnet.nl/codesupply/ ; https://nlnet.nl/codesupply/guideforapplicants/ ; https://nlnet.nl/codesupply/eligibility/
+
+### NLnet Restack — open call, but current ConZy GenAI proposal is out of scope
+
+- Second call deadline: **January 3, 2027, 12:00 CET**; grants EUR 5,000–50,000.
+- Supports open internet stack infrastructure, local-first tools, software supply-chain security, reproducibility and trust-enhancing technologies; all outcomes must be open source.
+- Official Restack page explicitly excludes AI-related projects unless they are already widely used by more than one million active human users and directly relevant to the stack. No evidence supports that scale for ConZy.
+- Do not submit a general ConZy/GenAI proposal. A deterministic, non-GenAI software provenance/build reproducibility component may be considered only if it independently fits the call and the fund confirms eligibility.
+- Official source: https://nlnet.nl/restack/
+
+### NVIDIA Inception — no-deadline startup technical partnership
+
+- Free startup programme; no application fee, membership fee, equity requirement, fixed deadline or cohort.
+- Benefits include developer tools/training, preferred pricing, partner offers, investor ecosystem exposure and access to partner/NVIDIA cloud-credit offers. Credit amounts are not guaranteed by the public programme page.
+- Official FAQ criteria: incorporated startup, working website, at least one employed developer, less than ten years old; can apply before revenue or NVIDIA GPU use. Other excluded business types apply.
+- Current blocker: no incorporation, company website or company employment status has been verified for this project. Not an individual grant and not a direct guaranteed GPU allocation.
+- Next action: owner checks legal entity and product readiness before considering application.
+- Official source: https://www.nvidia.com/en-us/startups/
+
+### Google for Startups Cloud Program — potentially high-value credits, startup-only
+
+- No fixed public deadline on the official page reviewed. Programme advertises up to USD 350,000 in credits over two years.
+- AI startup tier: year one 100% credits up to USD 250,000; year two 20% of eligible spend up to USD 100,000. Other startup tier: up to USD 100,000 year one and up to USD 100,000 year two at 20% spend. Third-party model services are not covered.
+- Eligibility: Pre-Seed to Series A startup; company founded within last three–five years depending on tier; proprietary scalable product; working MVP; verified company domain; new to programme (not previously received more than USD 5,000 Google Cloud credits); valid GCP account/billing ID and company email matching website. Nonprofits, personal blogs, agencies/consultancies and several other types are excluded.
+- Current blocker: no eligible company, domain, funding stage, GCP billing ID or business email has been verified. Credits are not cash and may not cover third-party model costs.
+- Next action: check legal/business and GCP account eligibility before any application.
+- Official sources: https://startup.google.com/cloud/ ; https://cloud.google.com/startup
+
+### Microsoft for Startups — conditional Azure credits and go-to-market support
+
+- No fixed deadline on the official page reviewed; application is direct, with typical review around three business days.
+- Programme can unlock up to USD 150,000 in Azure credits over time as verified progress, adoption and usage milestones are met; it is not an immediate guaranteed award.
+- Eligibility criteria from Microsoft documentation: privately held, for-profit company developing a software product/service it owns; headquartered where Azure is available; less than USD 350,000 lifetime free Azure credits; not Series C or later; exclusions include educational institutions, government entities, consultancies/agencies and crypto mining.
+- Current blocker: no qualifying company status or Azure-credit history has been verified.
+- Next action: verify legal entity, ownership and prior Azure credits before applying.
+- Official sources: https://learn.microsoft.com/en-us/startups/microsoft-for-startups/overview ; https://learn.microsoft.com/en-us/microsoft-for-startups/application/
+
+### Linux Foundation Mentorship / LFX — open-source contributor pathway
+
+- Linux Foundation says Spring-term mentorships typically appear on LFX Mentorship in **mid-January 2027**; mentee applications are generally open for about four weeks. Specific programme dates and eligibility vary by project.
+- Participating communities include CNCF, GraphQL, LF Decentralized Trust, LF Networking, Linux Kernel, OpenHPC, Open Mainframe Project and RISC-V.
+- This is a mentorship/contribution route, not a grant for ConZy. It could provide an upstream collaboration path around reproducible builds, open-source supply-chain metadata or agent protocol tooling if a matching project appears.
+- Next action: monitor the LFX programme directory in mid-January and apply only to a specific accepting project whose skills and scope match.
+- Official sources: https://www.linuxfoundation.org/about/mentorship-programs/ ; https://mentorship.linuxfoundation.org/docs/programs
+
+### New repository security blocker for public contest artifacts
+
+- The README on the private consolidated repository `Zygros/conzetian-unified` contains an explicit security warning that migrated Git history includes a Telegram-token-shaped string and that the repository must remain private. No token value was copied or exposed in this register.
+- Do not make that repository public, mirror its history into a public contest repo, or use it as a judge-facing repository. Create a clean, sanitized public project repository with a reviewed history and only authorized source/assets. Any actual credential exposure should be assessed and rotated by the owner through the relevant provider; no credential action was taken here.
+- This warning is independent of the public skill-lattice repository and does not prove that a live credential remains valid.
+
+### Updated highest-value opportunity sequence
+
+1. Mozilla LOI: December 17, but only if funding eligibility and applicant-owned narrative can be completed honestly.
+2. Codegeist: December 22, conditional on Forge access and an actual Jira/Confluence installation-ready app.
+3. NLnet CodeSupply: January 3, 2027, 12:00 CET; strongest new R&D grant match if European-dimension eligibility is resolved.
+4. AWS Amplify: January 15; requires a new app and owner-controlled AWS deployment.
+5. Twilio: January 25; requires a real phone workflow and account/number.
+6. Hack-Nation: February 27–28; application deadline remains unverified, partner challenges due January 10.
+7. NVIDIA / Google / Microsoft startup programmes: conditional on a qualifying incorporated business and company infrastructure.
+
+Observation date/time: 2026-12-16 08:40 Pacific. No applications, partner commitments, account registrations, credit requests, payments or deployments were performed.
