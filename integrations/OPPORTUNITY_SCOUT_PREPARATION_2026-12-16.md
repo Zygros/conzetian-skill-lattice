@@ -535,3 +535,13 @@ The private `Zygros/conzetian-unified` README contains a warning that migrated G
 - GitHub Actions Phoenix Audit for preparation-pack commit `42754b82cfc4a676d6f9142d80106396124f1ddb` completed with conclusion `success` (run #256, ID `49848451394`).
 - The register was subsequently extended with NLnet CodeSupply/Restack, NVIDIA Inception, Google for Startups, Microsoft for Startups and Linux Foundation Mentorship; a new workflow run should be checked against the latest branch head before treating the newest register update as CI-validated.
 - No PR merge, account registration, grant application, contest registration, deployment, credit request or submission was performed.
+
+
+## 15. Final legal/technical constraint corrections
+
+- Mozilla: individual applicants are allowed. The official FAQ requires a selected individual to be able to receive funding from a US-based 501(c)(3); the official guidelines require legal ability to receive funds from a US-based organization, enter a grant agreement with Mozilla, and receive USD in a bank account. They do not state that the applicant must form a separate nonprofit/fiscal sponsor. The project must demonstrate a genuine charitable purpose and public benefit. The FAQ says stipend payments go to individuals. Verify the applicant's own payment/grant-agreement eligibility; do not invent a sponsor.
+- Sign-Speak: do not use Sign-Speak API data or outputs in the Conzetian model training/distillation corpus. Official Rules prohibit reverse engineering/extracting/distilling the Sponsor's model/software and using API outputs to train a competing model. Keep this prototype isolated from any model-training dataset.
+- Fireworks: official rules do not yet specify prize allocation or confirm the complete eligible-location list. Fireworks must confirm eligible locations and model availability. Demo video length/presenter requirements are marked pending. Do not assume US participation eligibility from the event's online format.
+- NVIDIA Inception: current FAQ requires an incorporated startup, working website, company age under ten years, clear NVIDIA use case and at least one actively operating founder. Unincorporated companies cannot apply. No fixed credit amount is guaranteed.
+- Twilio: its official rules grant a worldwide, non-exclusive, perpetual, sublicensable marketing/educational license to the submission, including demo video and non-proprietary visual assets. Review this before any owner-controlled entry.
+- Atlassian Codegeist: official rules permit promotional use of entrant name, likeness, voice and image for three years after the hackathon. Review this before any owner-controlled entry.
