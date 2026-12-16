@@ -67,3 +67,49 @@ A new additive feature branch was created in `Zygros/conzetian-skill-lattice` fr
 
 ## Witness
 The ZIP containers and root archive manifest are verified. The listed local test suites passed. The hardened CPU candidate passed its regression and bounded stress tests. The GitHub feature branch is an additive integration proposal. Device deployment, Google Drive ingestion, live swarm activation, production GPU execution, prize submissions, credential rotation, and external anchoring are not established by this run.
+
+
+## Extended HTC run — ConZy Portable v1.8.1
+
+The portable package was extracted to a disposable sandbox. Credential/key-named files were excluded and not opened.
+
+- `conzy_htc.py --demo`: PASS. Five workstream jobs completed across nested logical chambers; the local ledger contained 38 entries and verified with a valid SHA-256 chain. The training job was staged only and labeled PENDING JUSTIN'S TAP; no model training ran.
+- The HTC demo recomputed phi, theta, Starcut, and the archived Sanov ratio against its pinned values; all four matched. Its evolution example improved the demo quadratic objective from 0.145898 to 0.0244776; this is a deterministic loop-mechanics demonstration, not model training.
+- The swarm record correctly remained DORMANT, generation 0, with gates 0/3 unmet. Its 420 hierarchy arithmetic was recomputed; no phone swarm was activated.
+- Guarded shell demonstrations refused SSH, network-outbound curl, and destructive rm commands. The allowed `pwd` command ran only inside the disposable sandbox.
+- `conzy_htc.py --verify-chain`: PASS, 38 entries. `--status`: ledger VALID, queue 0, one staged training job, swarm DORMANT.
+- Linkston HTC battery: all six batteries PASS — responsiveness (20 asks, max 1.2666 ms for echo-model machinery), deterministic output (10 repeats), poison-gate (17 decoys rejected), escalation (3 participants for agreement / 5 for disagreement), 5/5 receipt seals, and judge edge cases. These tests use echo models, not live LLM reasoning.
+
+## ConZy Portable manifest reconciliation
+
+- Portable ZIP integrity: PASS, 145 archive members (113 non-directory files).
+- `MANIFEST.md`: 112/116 listed hash entries matched. Three entries for `SYSTEMS_MIND_MAP.md` / `mind_index.py` are mismatched (one path is listed twice); one `__pycache__` entry is absent.
+- `PROFILE_MANIFEST.md`: 38/93 table entries matched current package bytes. Its header identifies Version 1.6.0 and Skill v1.7.0 even though the delivered archive is named v1.8.1; treat this profile manifest as stale, not as a valid current package seal.
+- Academic loader: 273 bundled entries validated with required fields and no entry-schema errors. Its four ARC-AGI dataset paths are absent from this portable archive, so `--verify` exits 1 with four dataset-directory mismatches. The 68-question battery verifier also depends on external battery files not included here; the sealed 68/68 and 62/68 baselines were not independently reproduced in this run.
+- The training JSONL file has 678 rows, 156,531 bytes, and SHA-256 `eba6daf31d6016bc8212413f0a93aee132d4fda8e9ec3c70c6945655fe01235f`, matching the training-run manifest. HTC staged the training plan after checking these values.
+
+## Updated opportunity intelligence — official pages checked 2026-12-15 PT
+
+- Mozilla Fellowship LOI closes Dec 17 at 11:59 PM PT. Official FAQ says late submissions are not accepted. Fit should be framed around a technical project with an accessible repository/demo and evidence of users or community need.
+- Merry Shipmas closes Dec 19 at 11:59 PM PT. Rules require an event-period build, a 2/2/1 peer-feedback gate, and evidence of a real outside user; prior code must be disclosed.
+- Fireworks Buildathon closes Dec 20 at 11:59 PM PT. The entry must demonstrate meaningful Fireworks Nexus use and a concrete user problem.
+- Codegeist closes Dec 22 at noon PT.
+- Sign-Speak IRIS 5 API period begins Dec 16 at 8:00 AM ET (Dec 16 at 5:00 AM PT); submissions close Dec 31 at 11:59 PM ET.
+- Twilio Voice AI Hackathon closes Jan 25, 2027 at 5:00 PM PT.
+- Dubai Create AI Agents Championship: official timeline says registration closes in January 2027 and prototype/pitch submissions occur in January. Four categories each advertise a USD 150,000 grant. Terms state finalists must attend in Dubai and winners must establish or already have a Dubai-based company with a valid trade license to receive grant funds. The official timeline does not publish an exact January closing day; register early and confirm the date in the portal.
+- QNX's archived Dec 15 deadline has passed. No late submission should be attempted without organizer confirmation.
+
+## Hosted CI readback
+The new PR was created as draft PR #6. GitHub returned zero PR-event workflow runs and zero combined status checks for its head commit at the time of readback. CI is therefore PENDING/NOT REPORTED, not PASS. The four new files were fetched back from the branch and their presence/content lengths were confirmed.
+
+## Updated high-priority gates
+1. Review draft PR #6 and enable/observe hosted checks before merge.
+2. Regenerate the ConZy Portable profile manifest from the exact v1.8.1 package, and reconcile the three stale internal MANIFEST entries; preserve the original archive.
+3. Restore or intentionally remove the four missing ARC-AGI dataset path references and supply the external 68-question battery files before claiming those verifier baselines reproduced.
+4. Differentiate Toolkit and Founder Kit product bundles or revise the storefront descriptions.
+5. Recheck A17 resources before any on-device stress; December 14 telemetry is historical and reports high load / low free RAM.
+6. Reconcile C-series receipts, the skill-router reply-path integration, and the phone-side upgrade install.
+7. Verify Telegram token revocation with the owner account; no token values were opened.
+8. Obtain authorized Google Drive connector/browser access before Drive inventory.
+9. Confirm competition registrations/submissions with organizer receipts; prepare, but do not submit, applications without per-door authorization.
+
