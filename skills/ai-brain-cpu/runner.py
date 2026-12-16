@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded JSON-line process bridge for the Conzetian AI-Brain CPU adapter."""
+"""Bounded JSON process bridge for the Conzetian AI-Brain CPU adapter."""
 from __future__ import annotations
 
 import argparse
@@ -29,8 +29,7 @@ def _canonical(value: Any) -> bytes:
 def _load_payload(path: str | None) -> Any:
     if not path:
         return {}
-    raw = Path(path).read_text(encoding="utf-8")
-    return json.loads(raw)
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def build_request(operation: str, payload: Any, timeout: float,
@@ -56,24 +55,33 @@ def build_request(operation: str, payload: Any, timeout: float,
     }
 
 
+def _safe_environment() -> dict[str, str]:
+    # Do not inherit API tokens, cloud credentials, or unrelated secrets.
+    allowed = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "HOME",
+               "LANG", "LC_ALL", "PYTHONIOENCODING", "PYTHONUTF8")
+    return {key: os.environ[key] for key in allowed if key in os.environ}
+
+
 def invoke(adapter: list[str], request: dict[str, Any], timeout: float) -> dict[str, Any]:
     if not adapter:
         raise RunnerError("adapter command is required")
     if any("\x00" in part for part in adapter):
         raise RunnerError("adapter command contains a NUL byte")
-    env = os.environ.copy()
-    proc = subprocess.run(
-        adapter,
-        input=json.dumps(request, ensure_ascii=False),
-        text=True,
-        encoding="utf-8",
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        timeout=timeout,
-        check=False,
-        shell=False,
-        env=env,
-    )
+    try:
+        proc = subprocess.run(
+            adapter,
+            input=json.dumps(request, ensure_ascii=False),
+            text=True,
+            encoding="utf-8",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=timeout,
+            check=False,
+            shell=False,
+            env=_safe_environment(),
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RunnerError(f"adapter exceeded {timeout:g}s timeout") from exc
     if proc.returncode != 0:
         detail = proc.stderr.strip()[:2000] or "no stderr supplied"
         raise RunnerError(f"adapter exited {proc.returncode}: {detail}")
@@ -106,8 +114,10 @@ def invoke(adapter: list[str], request: dict[str, Any], timeout: float) -> dict[
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--adapter", nargs="+", required=True,
-                        help="adapter executable and fixed arguments; no shell is used")
+    parser.add_argument("--adapter", required=True,
+                        help="adapter executable; use --adapter-arg for fixed arguments")
+    parser.add_argument("--adapter-arg", action="append", default=[],
+                        help="fixed adapter argument; may be repeated")
     parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT)
     parser.add_argument("--max-instructions", type=int, default=DEFAULT_MAX_INSTRUCTIONS)
     parser.add_argument("--max-output-bytes", type=int, default=DEFAULT_MAX_OUTPUT_BYTES)
@@ -118,10 +128,10 @@ def main(argv: list[str] | None = None) -> int:
         payload = _load_payload(args.payload_file)
         request = build_request(args.operation, payload, args.timeout,
                                 args.max_instructions, args.max_output_bytes)
-        response = invoke(args.adapter, request, args.timeout)
+        response = invoke([args.adapter, *args.adapter_arg], request, args.timeout)
         print(json.dumps(response, indent=2, ensure_ascii=False, sort_keys=True))
         return 0
-    except (OSError, ValueError, subprocess.TimeoutExpired, RunnerError) as exc:
+    except (OSError, ValueError, RunnerError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, indent=2), file=sys.stderr)
         return 2
 
