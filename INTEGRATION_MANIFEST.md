@@ -83,3 +83,8 @@ All three files were fetched back and checked for expected content. CI runs for 
 11. `integrations/HTC_CONVERGENCE_EXECUTION_2026-12-16.md` — archive integrity, reproduced test results, CPU repair candidate, open defects, opportunity watch, and explicit deployment boundaries; commit `fd5194414533fa371242809a7d049a547081a7dd`.
 
 The additions are on branch `feat/conzetian-htc-convergence-20261216`. The hardened CPU source and regression suite remain a separate downloadable local candidate pending code review; the repository PR records its interface and evidence, not a claim that the candidate has already been merged or deployed.
+
+
+## Opportunity Scout Register — 2026-12-15
+
+12. `integrations/OPPORTUNITY_SCOUT_2026-12-15.md` — dated official-source opportunity register for Mozilla Foundation, Merry Shipmas, Fireworks Ultra-fast Buildathon, Atlassian Codegeist, Sign-Speak IRIS 5, and Twilio Voice AI. Eligibility, deadlines, project-fit hypotheses, and owner-approval boundaries are recorded separately from any submission claim.
