@@ -1,0 +1,62 @@
+# AI-Brain CPU Portable Skill — Execution Report
+
+**Date:** 2026-12-16  
+**Repository:** `Zygros/conzetian-skill-lattice`  
+**Branch:** `feat/conzetian-htc-convergence-20261216`  
+**Verified branch head:** `f9a930f851c1b08e4a9fdc908de631baf0e8c35b`  
+**Pull request:** [#6 — feat: add Conzetian HTC convergence and AI-Brain integration](https://github.com/Zygros/conzetian-skill-lattice/pull/6) (open, draft, unmerged)
+
+## User objective
+
+Package the Conzetian AI-Brain CPU as a portable, runnable skill that Frontier AI agents can adopt; preserve the existing implementation and evidence, add an executable integration boundary, stress-test the bridge, and report the actual state without upgrading claims.
+
+## Changes committed
+
+1. `skills/ai-brain-cpu/SKILL.md` — portable Agent Skill instructions, capability inventory, evidence baseline, bounded HTC stress profile, runtime contract, installation examples, adoption procedure, and explicit implementation boundary.
+2. `skills/ai-brain-cpu/runner.py` — Python standard-library process bridge using a versioned JSON protocol, bounded instruction/time/output parameters, no shell execution, restricted environment inheritance, response validation, and SHA-256 input/output receipts.
+3. `tests/test_ai_brain_cpu_runner.py` — protocol, CLI, bounds, timeout, output-size, malformed-response, backend-failure, request-ID, and environment-isolation tests.
+4. `INTEGRATION_MANIFEST.md` — additive registration of the skill, runner, and tests.
+5. `skills/ai-brain-cpu/validation-report.json` — machine-readable CI and scope report.
+
+## Defects found and repaired
+
+- The first runner CLI used an ambiguous `--adapter nargs='+'` parser that consumed the operation token. Replaced it with a single `--adapter` executable and repeatable `--adapter-arg` flags.
+- The first CI test fixtures wrote literal backslash-n sequences into temporary adapter scripts. Replaced them with multiline Python fixtures.
+- Python cannot import a folder named `ai-brain-cpu` using the identifier `ai_brain_cpu`. The test now loads the runner by its explicit file path, preserving the standard lowercase hyphen-case skill directory.
+- The runner originally inherited the full process environment. It now passes only a small allowlist and excludes cloud/API credential variables.
+
+## Verification actually completed
+
+- GitHub Actions push run **#49828223271**: success.
+- GitHub Actions pull-request run **#49828242742**: success.
+- Both runs report **38 passed, 0 failed** in 0.31 seconds.
+- Python compileall passed.
+- Configured language checks passed/skipped where no project manifests applied.
+- Configured secret-pattern scan passed; this is not a full security audit.
+- The runner was exercised against a controlled protocol stub. This proves the bridge handshake and validation path, not the original AI-Brain CPU engine.
+
+## CPU source and historic benchmark evidence
+
+The existing integration contract records the CPU as a Python software reference interpreter with 16 registers, instruction/control flow, three cache levels, vector/matrix operations, attention, deterministic SHA-256 feature expansion, DMA, bounded software scheduling, hash-linked receipts, and a simulated heat governor.
+
+Historical local results recorded in the existing integration contract:
+- Original supplied tests: 8/8.
+- Hardened regression suite: 21/21.
+- Cache/memory coherence: 5,000 addresses.
+- Bounded software scheduling: 420 tasks on a 32-thread scheduler.
+- Arithmetic/branch stress: 50,000 iterations, expected result 1,250,025,000; 250,003 instructions and 251,001 cycles.
+
+These are **ARCHIVE-REPORTED** in this execution. The hardened `ai_brain_cpu.py` source archive is not present in this repository branch, and the current conversation/Library search did not locate it. The 21/21 suite and CPU workloads were therefore not re-run here. The runner does not pretend that a stub is the CPU implementation.
+
+## Deployment and remaining boundary
+
+The portable skill and adapter bridge are committed to the existing feature branch and are available for review. PR #6 remains draft and unmerged. The actual hardened CPU source must be imported from its canonical archive, reviewed, and connected through a concrete adapter before end-to-end CPU execution can be claimed. No device accelerator, physical CPU/GPU/NPU path, public backend, or production deployment was activated.
+
+## Next dependency-ordered actions
+
+1. Recover the exact source archive and original tests; preserve their hashes.
+2. Review the source against the integration contract and reproduce 21/21 plus the historical workloads.
+3. Implement and test the concrete adapter for the source's actual API.
+4. Run the full HTC stress matrix against the real backend.
+5. Review PR #6; merge only after explicit approval and successful checks.
+6. Deploy only to an explicitly selected target with health check and rollback evidence.
