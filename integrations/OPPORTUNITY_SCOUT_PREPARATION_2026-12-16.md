@@ -458,3 +458,80 @@ Prepared: opportunity register refresh, repository evidence review, project-fit 
 Not performed: account creation, registration, applications, agreement acceptance, API key issuance, credit requests, payments, deployments, public releases, personal-data disclosure, event submissions, or merges.
 
 Every external action remains pending owner approval.
+
+## 12. Newly discovered grant and technical-partnership leads
+
+### NLnet CodeSupply — proposal preparation (deadline January 3, 2027, 12:00 CET)
+
+**Fit:** strongest newly discovered R&D grant match, provided the European-dimension requirement can be satisfied.
+
+**Proposed title:** Open Provenance Metadata for Agent Skills and Software Components.
+
+**Research problem:** software packages and portable agent skills increasingly become part of automated toolchains, but their origin, license, dependency, security and test evidence is not consistently represented in a portable, machine-readable form. Small maintainers and downstream organizations need reusable metadata and validation tools rather than opaque vendor-specific attestations.
+
+**Proposed R&D outputs:**
+1. A versioned, open JSON schema for component/skill provenance, declared license, dependency references, source commit and CI/test evidence.
+2. A read-only extractor that builds metadata records from repository contents and known manifests without executing untrusted skill files.
+3. A deterministic validator for required fields, license identifiers, source references, hashes and evidence status.
+4. A public reference dataset built only from repositories whose licenses and use permissions are verified.
+5. A reproducible evaluation suite covering missing provenance, invalid license claims, changed source files, malformed metadata and stale CI evidence.
+6. Documentation and interoperability examples for package indexes and open-source maintenance workflows.
+
+**Prior work to disclose:** the skill-lattice read-only adapter, portable AI-Brain CPU bridge contract, repository evidence records and ConZy mission/receipt contracts. These are existing components, not new CodeSupply-funded work. The original AI-Brain CPU engine is separate and is not required for this proposal.
+
+**Why this fits CodeSupply:** the work targets software supply-chain metadata, origin and licensing information, open data, security evidence and compliance automation. It should be positioned as deterministic metadata/provenance infrastructure, not as training or deployment of a generative AI model.
+
+**Proposed 6–9 month work packages:**
+- WP1 (month 1): requirements, prior-art review, European stakeholder/user interviews and schema design.
+- WP2 (months 2–3): read-only metadata extractor and schema validator.
+- WP3 (months 4–5): repository/CI evidence connectors, provenance checks and threat-model tests.
+- WP4 (months 6–7): public metadata dataset, documentation and interoperability tests.
+- WP5 (months 8–9): independent review, fixes, public release and sustainability plan.
+
+**Budget design:** request only a justified cost-recovery budget within EUR 5,000–50,000; break down developer time, review/testing, accessibility, infrastructure and community engagement. Do not invent hourly rates, partner costs or in-kind contributions. The fund evaluates technical excellence (30%), impact/strategic relevance (40%) and cost effectiveness (30%).
+
+**Eligibility blocker:** CodeSupply requires a strong European dimension. Its guidance says the straightforward path is a project team from Horizon Europe-eligible countries receiving at least 60% of the funds; outside-region applicants may be considered only for exceptional quality and unique technical expertise. No European partner or eligible team member is verified. Do not name or imply a partnership until an actual collaborator agrees.
+
+**Submission checklist:**
+- [ ] Confirm the exact call is still open and budget remains.
+- [ ] Resolve European-dimension eligibility with NLnet before investing heavily in the proposal.
+- [ ] Identify and obtain consent from real European collaborators, if needed.
+- [ ] Review prior art and demonstrate why existing package registries/metadata standards do not already solve the exact problem.
+- [ ] Specify new R&D, milestones, measurable outputs and realistic costs.
+- [ ] Choose an OSI-approved license for all new software and an appropriate open license for data; confirm all reused components' license compatibility.
+- [ ] Prepare a public-interest and maintenance/sustainability plan.
+- [ ] Owner reviews and submits; no application action has occurred.
+
+### NLnet Restack — do not pitch GenAI
+
+The current Restack call closes January 3, 2027, 12:00 CET and offers EUR 5,000–50,000. Its official page excludes AI-related projects unless they already have more than one million active human users and are directly relevant to the stack. The current ConZy model/agent proposal does not meet that published exception. A strictly deterministic build-provenance or reproducible metadata tool could be considered separately, but CodeSupply is the closer match.
+
+### NVIDIA Inception
+
+Free startup programme with no application deadline or equity requirement. It provides developer training, partner offers, preferred pricing and access to possible cloud-credit offers; public pages do not promise a fixed credit amount. Criteria include an incorporated startup, working website, at least one employed developer and company age under ten years. No qualifying company facts are established here.
+
+### Google for Startups Cloud Program
+
+Advertises up to USD 350,000 over two years. AI startups may receive up to USD 250,000 in first-year credits and up to USD 100,000 in second-year credits tied to spend; other startups have lower first-year caps. Requires a qualifying Pre-Seed–Series A startup, recent incorporation, proprietary product, working MVP, verified company domain, GCP billing account and matching company email. Nonprofits, personal blogs, agencies and other excluded types are not eligible. No company eligibility is established.
+
+### Microsoft for Startups
+
+Can unlock up to USD 150,000 in Azure credits over time based on verified progress and usage. Requires a privately held, for-profit company with an owned software product, supported headquarters country, no Series C or later, and less than USD 350,000 lifetime free Azure credits. No company eligibility is established.
+
+### Linux Foundation / LFX Mentorship
+
+Spring mentorship opportunities typically appear in mid-January 2027; application windows are commonly about four weeks and vary by project. Monitor CNCF, GraphQL, LF Decentralized Trust, LF Networking, Linux Kernel, OpenHPC, Open Mainframe Project and RISC-V programmes. This is an upstream contributor/mentorship route, not funding for ConZy itself.
+
+---
+
+## 13. Public-repository security gate
+
+The private `Zygros/conzetian-unified` README contains a warning that migrated Git history includes a token-shaped string and that the repository must remain private. Do not make it public or copy its Git history into any contest repository. Create a clean, sanitized public repository containing only reviewed, licensed source and fixtures. Do not include credentials or sensitive historical artifacts. No credential was inspected, copied or changed in this preparation.
+
+## 14. Latest execution status
+
+- Opportunity register refresh appended to the existing PR #6 feature branch.
+- This preparation pack added as a separate file on the same isolated branch.
+- GitHub Actions Phoenix Audit for preparation-pack commit `42754b82cfc4a676d6f9142d80106396124f1ddb` completed with conclusion `success` (run #256, ID `49848451394`).
+- The register was subsequently extended with NLnet CodeSupply/Restack, NVIDIA Inception, Google for Startups, Microsoft for Startups and Linux Foundation Mentorship; a new workflow run should be checked against the latest branch head before treating the newest register update as CI-validated.
+- No PR merge, account registration, grant application, contest registration, deployment, credit request or submission was performed.
