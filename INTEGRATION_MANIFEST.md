@@ -74,3 +74,12 @@ The two files were fetched back after commit and their expected content was conf
 8. `integrations/OPEN_SOURCE_INTEGRATION_PASS_02_2026-10-12.md` — decisions and next experiments for skill tooling, agent memory, browser automation, and agent evaluation; commit `8d925e579d0f1ef7a3a0153d1b937db70a3eb890`.
 
 All three files were fetched back and checked for expected content. CI runs for these commits were queued or in progress at the time of this manifest update; no pass is claimed until the runs conclude.
+
+
+## HTC Convergence Integration — 2026-12-16
+
+9. `skills/conzetian-convergence-engine/SKILL.md` — evidence-first source convergence, the 12-6-3-2-1-1 method, bounded specialist roles, five evidence planes, stress gates, and durable receipts; commit `a0d678397f846677f87c08fbe599d2283907cb1b`.
+10. `skills/ai-brain-cpu/INTEGRATION.md` — AI-Brain CPU capability and backend contract, including tested local hardening findings; commit `c8ad6b7edc2bf7ad3fb2769dc794c2da1555b67e`.
+11. `integrations/HTC_CONVERGENCE_EXECUTION_2026-12-16.md` — archive integrity, reproduced test results, CPU repair candidate, open defects, opportunity watch, and explicit deployment boundaries; commit `fd5194414533fa371242809a7d049a547081a7dd`.
+
+The additions are on branch `feat/conzetian-htc-convergence-20261216`. The hardened CPU source and regression suite remain a separate downloadable local candidate pending code review; the repository PR records its interface and evidence, not a claim that the candidate has already been merged or deployed.
