@@ -1,17 +1,17 @@
 ---
 name: ai-brain-cpu
 description: Operate, validate, benchmark, and safely integrate the Conzetian AI-Brain CPU software reference interpreter through a portable JSON adapter. Use when a task requires deterministic instruction execution, vector and matrix operations, attention experiments, cache and memory checks, DMA validation, bounded software-core scheduling, or reproducible compute receipts.
-license: MIT
-metadata:
-  author: Justin Conzet
-  version: 1.0.0
-  identity: ConZy
-  project: Conzetian AI-Brain CPU
+version: 1.0.0
+author: Justin Conzet
+identity: ConZy
+project: Conzetian AI-Brain CPU
 ---
 
 # AI-Brain CPU
 
 ## Purpose
+
+**Author:** Justin Conzet. Licensing follows the repository's declared terms; if no repository license applies, this skill grants no additional license to the CPU source or related intellectual property.
 
 This skill gives a Frontier AI agent a portable, evidence-gated interface to the Conzetian AI-Brain CPU. The CPU is a Python software reference interpreter and execution substrate. It is not physical silicon, a GPU, a trained language model, or proof of hardware acceleration.
 
