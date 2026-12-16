@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 RUNNER_PATH = Path(__file__).resolve().parents[1] / "skills" / "ai-brain-cpu" / "runner.py"
@@ -117,7 +118,7 @@ class RunnerContractTests(unittest.TestCase):
             "print(json.dumps({'protocol':r['protocol'],'request_id':r['request_id'],"
             "'ok':True,'backend':'isolated','result':{},'receipt':{}}))\\n",
             encoding="utf-8")
-        with unittest.mock.patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-leak"}):
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-leak"}):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
 
