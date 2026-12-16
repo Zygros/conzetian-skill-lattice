@@ -169,3 +169,11 @@ These actions require their respective device, account-owner, or service-side ex
 - Treat a hash or timestamp proof as integrity/time evidence, not as proof that the underlying claim is true.
 - Keep credentials out of logs, issue comments, and repository artifacts.
 - Record every opportunity and external action with explicit eligibility and authorization boundaries.
+
+
+## Follow-up validation addendum — 2026-12-16
+
+- Phoenix Audit run #179 (run ID `49724653451`) validated the report and manifest update: 26 tests passed and the configured secret-pattern scan completed.
+- Phoenix Audit run #181 (run ID `49724756440`) validated the updated opportunity register: 26 tests passed and the configured secret-pattern scan completed.
+- The Twilio opportunity record now includes the required real-time voice-agent integration, public open-source repository/license, dialable number or outbound-call trigger, and under-three-minute YouTube demonstration.
+- The AI-Brain CPU 21/21 candidate result remains attributed to the source execution report; it is not represented as a local test run from this session.
