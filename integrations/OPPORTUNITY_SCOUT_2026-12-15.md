@@ -146,3 +146,123 @@ All dates below are reconfirmed against organizer pages on December 16, 2026, Pa
 - AI-Brain CPU portable Agent Skill, adapter bridge, and tests are committed on the open draft PR #6 branch; current repository CI passed 42 tests. The CPU source itself is not included in that skill package.
 - No event registrations, applications, Nexus usage, AWS deployment, public demo URL, peer feedback gate, or contest submissions have been completed in this execution.
 - Existing daily ConZy Opportunity Scout automation was updated and manually triggered. It will continue daily official-source research and preparation without submitting, spending, or deploying.
+
+
+## Official-source refresh and opportunity triage — 2026-12-16 08:33 Pacific
+
+This section is append-only. It records a fresh review of organizer pages and current repository evidence. It does not overwrite earlier observations. Where this section conflicts with an earlier deadline, requirement, or amount, this dated observation is the current working record until the organizer changes its official page.
+
+### Repository evidence checked before new-build recommendations
+
+- Inspected the open draft [skill-lattice PR #6](https://github.com/Zygros/conzetian-skill-lattice/pull/6), branch `feat/conzetian-htc-convergence-20261216`.
+- Inspected `skills/ai-brain-cpu/SKILL.md` and `skills/ai-brain-cpu/runner.py` on that branch. The portable package defines a bounded JSON process protocol, input/output SHA-256 checks, provenance fields, timeout and output-size limits, and a secret-minimizing subprocess environment.
+- The portable runner is a bridge contract, not the original AI-Brain CPU engine. The original hardened CPU source and 21-test suite are still separate and unavailable in this repository branch. The portable adapter tests were validated against a controlled stub, not the original CPU.
+- Inspected the current [conzetian-unified PR #2](https://github.com/Zygros/conzetian-unified/pull/2). It is a draft local mission-dispatch/receipt vertical slice with allowlisted registered handlers, SQLite WAL queueing, bounded batches and a separate verifier. It explicitly does not provide hosted webhooks, remote A2A transport, arbitrary shell execution, device activation or production deployment.
+- The existing skill-lattice PR #6 is a draft and unmerged. Its branch contains prior work; event submissions must identify this as pre-existing work and describe only genuinely new event-period work as new.
+
+### Priority order — deadline, verified fit, effort and expected value
+
+1. **Mozilla Foundation 2027–2028 Fellowship — highest strategic value, urgent eligibility gate.**
+   - LOI deadline: **Thursday, December 17, 2026, 11:59 PM Pacific (UTC-8)**. Full application only by invitation; invitation date February 16, 2027; full application deadline March 12, 2027, 11:59 PM Pacific.
+   - Ten fellowships. Independent Fellows: USD 125,000 total (USD 100,000 stipend + USD 25,000 project budget); Embedded Fellows: USD 100,000 total. Individual applicants only; remote, with required cohort participation and travel moments. Independent track expects senior, recognized innovators with a proven record of independent leadership. Embedded track has named host-specific geography/timezone constraints.
+   - Relevant issue areas: shared security/audit infrastructure for small organizations; sovereign AI, public infrastructure and maintenance; post-agentic web attribution/consent; resource-conscious AI.
+   - Eligibility blocker: applicant must be legally able to receive the grant; confirm a valid charitable funding/receipt route and the full eligibility guidelines. The earlier register's shorthand that a US 501(c)(3) must receive funds should be checked against the complete eligibility guidelines for the applicant's circumstances; do not treat it as resolved.
+   - Application is in English. Mozilla allows AI for brainstorming, clarity and translation, but warns against complete AI-generated answers replacing the applicant's voice. Applicant must write, verify and own the final responses.
+   - Proposed fit: a vendor-neutral, open, local-first audit and provenance toolkit that lets small nonprofits and independent community groups inspect what AI agents did, which permissions they used, what evidence supports a result, and whether a provider/model change altered behavior. This is narrower and more public-benefit-oriented than pitching the whole Conzetian ecosystem.
+   - Existing proof that may be cited: public skill-lattice source; PR #6 draft integration contract; bounded JSON runner; reported 42-test hosted CI for the portable package; PR #2 draft dispatch/receipt slice. Do not claim live end-to-end CPU execution, production use, external users, physical hardware, or independent audit of the original CPU source.
+   - Required preparation: applicant-owned problem statement, named beneficiary group, evidence of community conversations/need, current stage and traction, 12-month deliverables/milestones, measurable outcomes, charitable purpose, open licensing plan, applicant experience, and funding eligibility route.
+   - Next executable action: prepare a concise applicant-voice LOI draft and verify funding eligibility before the deadline. No form was opened or submitted.
+   - Official sources: https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/ ; https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/faqs/ ; https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf
+
+2. **Atlassian Codegeist 2026 — strongest near-term integration fit after Mozilla.**
+   - Deadline: **Tuesday, December 22, 2026, 12:00 PM Pacific**. Online. Eligibility includes adults of legal majority, teams and existing organizations, subject to sanctions, conflict and other exclusions.
+   - Advertised prize pool: USD 120,000. Official rules list three category grand prizes per category: $15,000 first, $8,000 second, $5,000 third; four bonus categories each offer six $1,500 prizes. Categories include software teams, business teams and specialized industries.
+   - Mandatory: app built on Atlassian Forge and integrated with at least one of Jira, Confluence, Jira Service Management, Bitbucket, Teamwork Graph or Rovo; working installation link for judges; English submission materials; public YouTube demo under five minutes; setup/configuration instructions and text description.
+   - Existing projects are allowed only if rebuilt or updated in Forge after the submission period began and contain a Forge manifest plus at least one Forge module. Original ownership and third-party license compliance required.
+   - Best-fit build: a Forge evidence panel that links a Jira issue to a ConZy execution receipt, test evidence and a permission summary. A stronger bonus route is a genuine reusable Rovo skill/action or a Forge app exposing tools through the Atlassian MCP module (`rovo:mcp`). The current Agent Skill alone is not a Forge app.
+   - Blockers: no Atlassian Developer site, Forge credentials, Rovo/MCP integration, installable app or judge-ready test link has been verified. No Atlassian connector data was used to assert account access.
+   - Next action: inspect Forge/Rovo docs and scaffold only after an authorized developer environment is available; prove one Jira issue-to-receipt workflow before expanding.
+   - Official source: https://codegeist2026.devpost.com/rules
+
+3. **Merry Shipmas 2026 — short sprint, meaningful progress criterion, but public deployment/feedback gate.**
+   - Deadline: **Saturday, December 19, 2026, 11:59 PM Pacific** (December 20, 07:59 UTC). Online and in-person hubs; no fee; age 18+ and local-law/sanctions restrictions. Solo or team of 1–2; up to three projects per builder.
+   - Prize pool: USD 7,400 cash, USD 1,500 Nebius credits and USD 1,500 Founder Institute mentorship value. The Open Build main challenge's base reward is a symbolic $5 coffee reward, not a cash prize; it may also compete for other listed awards.
+   - Required: a public live URL without a private password wall; one main challenge per project; feedback gate of two qualifying reviews (each other project tested at least 45 seconds), two feedback notes received on the entrant's first version, and one published change based on feedback. Outside-user usage is separately scored.
+   - Fit: a very small public receipt-inspector workflow using the existing runner protocol as prior work, with a new event-period user interface and one testable user problem. Do not submit the existing skill package as if it were newly built.
+   - Blockers: no public app deployment, event account, peer-feedback activity, or outside-user testing is verified. Public deployment and event-account actions require owner approval.
+   - Next action: prepare a narrow demo spec and feedback checklist; do not build a broad platform for this four-day window.
+   - Official sources: https://www.merryshipmas.com/rules ; https://www.merryshipmas.com/terms
+
+4. **Fireworks Ultra-fast Buildathon — close deadline and high tool fit, but Nexus evidence is mandatory.**
+   - Build period: December 14–20. Deadline: **Sunday, December 20, 2026, 11:59 PM Pacific** (December 21, 07:59 UTC). Online. Minimum age 18; solo or teams up to five; each builder registers individually and must receive approval. Eligible location depends on Fireworks Nexus and selected model availability; official rules do not provide a complete country list in the reviewed page.
+   - Headline: up to USD 100,000 prizes. Official rules reviewed do not yet specify individual award allocation. Everyone who registers receives seven days of Nexus Pro or USD 40 credits if already holding a Nexus account, subject to organizer terms.
+   - Mandatory: start a new project during the build window; demonstrate meaningful Fireworks Nexus use; public GitHub repository; working demo; HackerSquad demo video; project overview; builder/track/coding-agent/model details; redacted private Nexus usage proof from each builder. The rules require honest attribution of prior work and AI assistance. Signup or a lone API call is not enough proof.
+   - Fit: new event-period ConZy PR evidence inspector or bounded agent workflow, with the existing skill lattice and mission-dispatch code credited as prior components. A fresh project and measurable Nexus contribution must be recorded from the build window.
+   - Blockers: no Nexus account/session, individual approval, or usage dashboard evidence is connected here; eligible US location/model availability is not yet confirmed. Do not claim participation or Nexus usage.
+   - Next action: owner checks Nexus availability/eligibility and decides whether the remaining build window is feasible.
+   - Official sources: https://ultra-fast-buildathon.fireworks.ai/rules ; https://ultra-fast-buildathon.fireworks.ai/ ; https://ultra-fast-buildathon.fireworks.ai/what-to-submit
+
+5. **Sign-Speak IRIS 5 — good accessibility-specific opportunity, conditional on user need and consent.**
+   - API access opened **Wednesday, December 16, 2026, 8:00 AM Eastern**. Submission deadline: **Thursday, December 31, 2026, 11:59 PM Eastern**. Open to adults 18+ solo or teams; excluded residents include Brazil, Crimea, Cuba, Iran, North Korea and Russia; no purchase necessary.
+   - Prize pool USD 7,500: $5,000 / $1,500 / $1,000. Important credit wording discrepancy: the event landing page says 100 free API minutes; the Official Rules specify **USD 100 API credit** per registered entrant, one per person, added on first API-portal sign-in and expiring 12 months after issue. Use the rules' credit figure as the authoritative value unless sponsor clarifies.
+   - Mandatory: working prototype making meaningful use of Sign-Speak API; if based on existing work, meaningful new functionality built during submission period and clearly identified; project name/pitch/description; working demo link or test build; demo video no more than three minutes on YouTube or Vimeo; API integration explanation; technical verification (public/private repo, walkthrough, hosted demo or verifiable build explanation). Entries are final once submitted.
+   - Any ASL video or personal data must be used with the depicted person's consent/authorization. Sponsor may use project name, idea, description and screenshots to promote the event.
+   - Fit: accessible voice/text/ASL intake for a clearly defined Deaf/ASL user workflow, only if a real community need and consent-safe test path can be established. Do not use synthetic or real signing clips as user research without clear rights and consent.
+   - Blockers: no registration, API terms acceptance, API credential or Deaf-community testing has occurred. API docs were listed as forthcoming at the event page.
+   - Next action: inspect the now-open developer docs and ask a qualified Deaf/ASL user or organization to validate the proposed problem before implementation.
+   - Official sources: https://www.sign-speak.com/hackathon/rules ; https://www.sign-speak.com/hackathon
+
+6. **AWS Amplify — Amplify Your Ideas competition, distinct from AWS Activate credits.**
+   - Competition period: **December 7, 2026, 5:00 PM Pacific through January 15, 2027, 11:59 PM Pacific**. Online. Builders 18+ with an AWS Builder Center profile; some countries and all Amazon/AWS employees excluded. Full exclusions should be rechecked in the linked rules before entry.
+   - Prize pool: USD 100,000 cash plus USD 50,000 AWS promotional credits. Five category champions each receive $15,000 cash + $5,000 credits; five runners-up each receive $5,000 cash + $5,000 credits.
+   - Mandatory: original app not previously published; proof AWS Amplify skill installed in AWS Agent Toolkit and used to build; deployed on Amplify free tier; live public URL during judging; GitHub repository with code and README; demo video under three minutes; Builder Center article at least 500 words covering build, problem, aha moment, community tip/resource, lessons, running cost; one category tag.
+   - Fit: new public-interest receipt viewer or agent-permission audit app. It must be a new application, not simply a relabelled existing repo or previously published interface. Social Good or Workplace Efficiency categories may fit if a specific user group and measurable value are demonstrated.
+   - Blockers: no AWS CLI v2 session, AWS credentials/permissions, Agent Toolkit install proof, Amplify deployment, or Builder Center post is available here. Deployment is explicitly owner-controlled and not performed.
+   - Next action: prepare a clean new-app specification and verify AWS account eligibility/permissions before any deployment.
+   - Official sources: https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules ; https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html
+
+7. **Twilio Voice AI Hackathon — January follow-on, good fit for bounded voice workflow.**
+   - Deadline: **Monday, January 25, 2027, 5:00 PM Pacific**. Adults of legal majority, individuals/teams/organizations; standard sanctions and conflict exclusions apply. Judging February 4–16; winners announced February 19.
+   - Prize pool USD 30,000: each track has $7,500 first and $3,000 second; six honorable mentions at $1,500.
+   - Must build a real-time voice agent using Twilio Conversation Relay, Agent Connect, Media Streams or Elastic SIP. It must provide a phone number judges can call or an outbound-call trigger. Public open-source repository with detectable license; complete code/assets/instructions; text description; public YouTube video under three minutes showing a live call; phone number; judges' free access through judging.
+   - Existing projects must be significantly modified during the event period and those changes explained. Trial accounts offer 75 voice minutes but do not expose Conversation Relay. Eligible registered entrants may request one $25 Twilio promo code by **January 22, 2027, 12:00 PM Pacific**, first-come/limited supply; no guarantee. Existing accounts must be active and in good standing. Promo use expires at the event deadline.
+   - Fit: a ConZy phone intake/dispatch workflow with explicit allowlisted actions, spoken confirmation for consequential actions, and verifiable execution receipts. Do not make a generic phone chatbot.
+   - Blockers: no Twilio account, number, live voice endpoint, open-source license decision, or phone demo is verified. Review the broad sponsor publicity license before entry.
+   - Next action: prototype the call flow using a local/mock voice adapter before spending or opening an account; verify account terms and promo availability separately.
+   - Official sources: https://twilio.devpost.com/rules ; https://twilio.devpost.com/
+
+8. **Hack-Nation Global AI Hackathon 8 — future event; application deadline unresolved.**
+   - Event dates: **February 27–28, 2027**; 24-hour build; remote participation is allowed. Free for accepted builders. FAQ allows solo builders or teams up to four. Applications are reviewed in batches and event registration requires host approval. No official application closing date was visible in the reviewed FAQ or Luma event page; the previously recorded December 19, 2026 application date is therefore **not currently verified** and must not be relied on without a current organizer confirmation.
+   - Luma event page advertises USD 30,000+ cash prizes/API credits and USD 200,000+ AI tools/credits; partner details and API credits are to be announced January 10, 2027. Challenges are revealed at kickoff and each project must choose one official challenge.
+   - Required submission: three separate videos (Demo, Tech, Team), each MP4/MOV up to 60 seconds and 1 GB; live demo link; public GitHub repository; team photo. Final submission deadline **Sunday, February 28, 2027, 9:00 AM Eastern**. Finalist pitches/award event March 6, 2027.
+   - Fit: use the verified mission-dispatch/receipt architecture for one official partner challenge revealed at kickoff; do not invent a challenge match before January 10.
+   - Blockers: application closing date and detailed geography/age exclusions not confirmed from the reviewed pages; application approval and team photo remain owner-controlled.
+   - Next action: monitor the official application portal and ask organizer for the application cutoff; no registration made.
+   - Official sources: https://hack-nation.ai/faq ; https://luma.com/9j6zoc6n ; https://projects.hack-nation.ai/submit
+
+9. **AWS Activate credits — separate ongoing startup-credit program, conditional eligibility.**
+   - No fixed public deadline on the official page reviewed; application is account-based. Activate Founders: up to USD 5,000 (starts at $1,000; select participants may qualify for more). Activate Portfolio: up to USD 200,000 with an Activate Provider Organization ID. AI startup credits above $200,000 are invite-only after Activate Portfolio.
+   - General requirements: pre-Series B; founded within the last ten years; company website or profile; AWS account on Paid Tier Plan; new to Activate or requesting more than previously received. Portfolio tier requires an Activate Provider affiliation and Org ID.
+   - Fit: useful only if there is an eligible startup/company profile and an AWS paid-tier account. It is not the same as the Amplify Your Ideas contest and should not be treated as free GPU compute or cash.
+   - Blockers: no company legal/founding/funding status or AWS account eligibility has been verified; paid-tier status can incur charges.
+   - Next action: owner checks business and AWS account eligibility before opening an application.
+   - Official sources: https://aws.amazon.com/startups/credits/ ; https://aws.amazon.com/aws-startups/learn/applying-for-aws-activate-credits-a-step-by-step-guide/
+
+10. **Hack-Nation and named Hack-Nation-specific application claims:** no December 19 cutoff is treated as verified until it appears in a current official application source. The event date and submission requirements above are confirmed by the official FAQ/Luma event page.
+
+### Current comparative recommendation
+
+- **Immediate, highest value:** Mozilla LOI preparation, conditional on the funding eligibility route and applicant-owned final narrative.
+- **Best near-term technical match:** Codegeist Forge receipt/evidence app, if Atlassian Forge access is available. It maps directly to the existing portable skill and mission/receipt contracts, but no Forge implementation exists yet.
+- **Best longer runway:** AWS Amplify new public evidence app (Jan 15) and Twilio bounded voice workflow (Jan 25), each requiring fresh app-specific work.
+- **Best future event with room to prepare:** Hack-Nation, pending official application cutoff and challenge release.
+- **High urgency but hard external gates:** Merry Shipmas and Fireworks. Both require event-period new work and a live, judge-accessible demo; Fireworks additionally requires individually verified Nexus use and usage evidence.
+- **Conditional specialized fit:** Sign-Speak IRIS 5, only with a specific ASL user need, meaningful API use and consent-safe validation.
+- **AWS Activate:** investigate only after company/account eligibility is established; not a substitute for the Amplify contest.
+
+### Append-only state and action boundaries
+
+- Observation date/time: 2026-12-16 08:33 Pacific.
+- No account creation, registration, application, agreement acceptance, API key issuance, credit request, payment, deployment, public release, event submission, personal-data disclosure, or credential change was performed.
+- No application or submission has been represented as registered, submitted, accepted or awarded.
+- The next safe preparation actions are: complete the Mozilla LOI outline without inventing applicant claims; verify the charitable funding route; prepare Codegeist Forge architecture/checklist; and obtain official clarification of Hack-Nation's application cutoff.
