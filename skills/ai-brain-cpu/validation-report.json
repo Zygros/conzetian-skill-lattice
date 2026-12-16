@@ -43,5 +43,16 @@
   "deployment": {
     "status": "NOT_DEPLOYED",
     "reason": "This is an additive feature-branch skill package. No CPU backend adapter implementation, physical accelerator, public service, or production deployment was connected."
+  },
+  "source_recovery": {
+    "status": "NO_MATCH_IN_SELECTED_ARCHIVES",
+    "repository": "Zygros/ZYGROS-PRIME",
+    "branch": "audit/ai-brain-cpu-archive-recovery-20261216",
+    "workflow_run_id": 49830370563,
+    "workflow_url": "https://github.com/Zygros/ZYGROS-PRIME/actions/runs/49830370563",
+    "archives_scanned": 36,
+    "candidate_files": 0,
+    "scan_method": "Read-only archive inspection in GitHub Actions; no extracted code was executed. Checked exact CPU filenames and historical benchmark/capability markers in nested ZIP/TAR members.",
+    "limitation": "This covered 36 selected system archives, not every archive across all repositories. Other archive bundles and external/local A17 files remain uninspected."
   }
 }
