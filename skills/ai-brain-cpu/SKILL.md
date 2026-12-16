@@ -1,13 +1,14 @@
 ---
 name: ai-brain-cpu
 description: Operate, validate, benchmark, and safely integrate the Conzetian AI-Brain CPU software reference interpreter through a portable JSON adapter. Use when a task requires deterministic instruction execution, vector and matrix operations, attention experiments, cache and memory checks, DMA validation, bounded software-core scheduling, or reproducible compute receipts.
-version: 1.0.0
-author: Justin Conzet
-identity: ConZy
-project: Conzetian AI-Brain CPU
 ---
 
 # AI-Brain CPU
+
+**Version:** 1.0.0  
+**Author:** Justin Conzet  
+**Agent identity:** ConZy  
+**Project:** Conzetian AI-Brain CPU
 
 ## Purpose
 
