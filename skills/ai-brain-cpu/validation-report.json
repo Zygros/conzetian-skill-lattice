@@ -4,26 +4,26 @@
   "observed_at": "2026-12-16",
   "repository": "Zygros/conzetian-skill-lattice",
   "branch": "feat/conzetian-htc-convergence-20261216",
-  "commit": "d20bfa18e216590414b384ef07686c2dae1cb75e",
+  "commit": "ceeb01ef175168b18b9042fe204e48c743ee6ba0",
   "checks": [
     {
       "name": "GitHub Actions push workflow",
-      "run_id": 49831330477,
+      "run_id": 49831617852,
       "status": "success",
-      "result": "42 pytest tests passed in 0.46s; Python compileall, configured language checks, and configured secret-pattern scan passed."
+      "result": "42 pytest tests passed in 0.62s; Python compileall, configured language checks, and configured secret-pattern scan passed on the latest report commit."
     },
     {
       "name": "GitHub Actions pull_request workflow",
-      "run_id": 49831342760,
+      "run_id": 49831539976,
       "status": "success",
-      "result": "42 pytest tests passed in 0.44s; Python compileall, configured language checks, and configured secret-pattern scan passed."
+      "result": "42 pytest tests passed in 0.38s; Python compileall, configured language checks, and configured secret-pattern scan passed on the immediately preceding code-identical commit."
     }
   ],
   "tests": {
     "command": "python -m pytest -q",
     "passed": 42,
     "failed": 0,
-    "duration_seconds": 0.46,
+    "duration_seconds": 0.62,
     "scope": "Entire repository test suite at the recorded commit, including the AI-Brain CPU adapter-runner contract tests."
   },
   "compile": {
