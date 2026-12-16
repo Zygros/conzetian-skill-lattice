@@ -3,7 +3,7 @@
 **Date:** 2026-12-16  
 **Repository:** `Zygros/conzetian-skill-lattice`  
 **Branch:** `feat/conzetian-htc-convergence-20261216`  
-**Verified branch head:** `f9a930f851c1b08e4a9fdc908de631baf0e8c35b`  
+**Verified implementation commit:** `649711926c4583f552ce4410736fadeaed796969`  
 **Pull request:** [#6 — feat: add Conzetian HTC convergence and AI-Brain integration](https://github.com/Zygros/conzetian-skill-lattice/pull/6) (open, draft, unmerged)
 
 ## User objective
@@ -27,9 +27,9 @@ Package the Conzetian AI-Brain CPU as a portable, runnable skill that Frontier A
 
 ## Verification actually completed
 
-- GitHub Actions push run **#49828223271**: success.
-- GitHub Actions pull-request run **#49828242742**: success.
-- Both runs report **38 passed, 0 failed** in 0.31 seconds.
+- GitHub Actions push run **#49828796012**: success.
+- GitHub Actions pull-request run **#49828809870**: success.
+- Both runs report **39 passed, 0 failed** in 0.32 seconds (push) and 0.30 seconds (pull request).
 - Python compileall passed.
 - Configured language checks passed/skipped where no project manifests applied.
 - Configured secret-pattern scan passed; this is not a full security audit.
