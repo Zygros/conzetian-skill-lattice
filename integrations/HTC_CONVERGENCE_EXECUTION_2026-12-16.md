@@ -15,12 +15,12 @@ Read-only inspection of the two user-uploaded archives; local isolated testing; 
 ## Test results reproduced
 - AI-Brain CPU supplied direct test: 8/8 PASS.
 - QNX monitor suite: 13/13 PASS.
-- Settlement-cost auditor: 18/18 PASS.
+- Settlement-cost auditor: 21/21 PASS.
 - Prize-breakdown gate: 16/16 PASS.
 - Python syntax compilation: 13/13 PASS.
 - Upgrade shell syntax: PASS.
 - Hardened AI-Brain CPU candidate: 18/18 PASS.
-- 50,000-iteration arithmetic/branch stress: exact expected result 1,250,025,000; 250,003 instructions; 251,001 cycles; 0.4673 seconds in this environment.
+- 50,000-iteration arithmetic/branch stress: exact expected result 1,250,025,000; 250,003 instructions; 251,001 cycles; 0.4359 seconds in this environment.
 - 5,000-address write-through cache/memory coherence check: PASS.
 - 420-core bounded software scheduling test: 420/420 returned; all isolated cores completed. Python GIL means this is not a hardware-parallel performance claim.
 
@@ -144,3 +144,6 @@ After the final report update, GitHub Actions completed the pull-request audit w
 - Workflow log contains a maintenance warning: `actions/checkout@v4` targets Node.js 20 and is being forced to Node.js 24. It did not fail the run; update the action version in a separate maintenance change.
 
 This hosted CI result validates the PR's current repository contents and configured audit workflow. It does not execute the separate local hardened AI-Brain CPU or HTC shell-guard packages, which are not yet committed as source files.
+
+
+The final three AI-Brain CPU tests were added after the first hardening pass: malformed DMA address/length values now raise a clean `MemoryBoundsError`, and failed instruction execution appends an error receipt before propagating the exception. Final hardened CPU result: **21/21 PASS**.
