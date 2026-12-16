@@ -89,3 +89,22 @@ The first intermediate runner-only commit failed three old fixture tests because
 
 
 The runner also isolates the child process's default home and temporary directories using a fresh temporary directory and a restricted environment allowlist. A regression test confirms that cloud/API environment variables and the host HOME are not inherited. This does **not** create an OS sandbox: the adapter still has the caller's filesystem and network permissions. Untrusted adapters must run in a separate container/VM with least privilege and network restrictions.
+
+
+## Execution principles applied
+
+- **Add, preserve, and version:** all skill work was added on an isolated feature branch; no original CPU files, historical receipts, or repository history were deleted.
+- **Solve defects as encountered:** repaired the ambiguous CLI, malformed test fixtures, hyphenated skill import, adapter receipt validation, completion-state validation, and environment inheritance; each repair was followed by CI.
+- **Verify before claiming:** runner/skill CI results are reported separately from the original CPU's archive-reported results. No physical CPU, GPU/NPU acceleration, model training, or original-engine execution is claimed.
+- **Hyperbolic stress discipline:** expanded negative tests to cover invalid protocol, request-ID mismatch, malformed output, backend failure, timeout, output-size limit, tampered input/output receipts, incomplete execution, environment leakage, and skill-format compliance.
+- **Opportunity windows:** refreshed the official opportunity register, prepared the Mozilla LOI evidence worksheet, and updated the existing daily ConZy Opportunity Scout automation. It is enabled for 8:00 AM Pacific daily and was manually triggered for an immediate scan.
+- **Agent swarm boundary:** no separate parallel agent swarm was spawned in this environment. The recurring opportunity scout is active, and this execution performed the code, repository, archive, and official-source checks directly.
+- **Owner-controlled actions preserved:** no account creation, application submission, event registration, payment, credential change, production deployment, PR merge, or personal legal attestation was performed.
+
+## Remaining critical dependencies
+
+1. Recover the original AI-Brain CPU source from a local A17 location or a different archive/repository not yet inspected.
+2. Connect that source to the runner with a real adapter, then reproduce its historical 21-test suite and benchmark workload.
+3. Obtain an acceptable U.S. 501(c)(3) funding route before treating the Mozilla Fellowship application as eligible.
+4. Obtain authenticated Fireworks Nexus and AWS Amplify environments before claiming event-specific integration or deployment.
+5. Build a genuinely new live project and complete the required feedback/user-evidence gates for the time-sensitive events.
