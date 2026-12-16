@@ -101,7 +101,7 @@ The response schema is:
 }
 ```
 
-For a failed request, set `ok` to false and provide a concise `error`. Do not emit a success-shaped response for a partial or timed-out execution. The adapter must enforce instruction and resource limits internally; the runner's subprocess timeout is an additional outer bound, not a substitute.
+For a failed request, set `ok` to false and provide a concise `error`. Do not emit a success-shaped response for a partial or timed-out execution. The adapter must enforce instruction and resource limits internally; the runner's subprocess timeout is an additional outer bound, not a substitute. The runner is **not an OS security sandbox**: the child process still runs with the caller's filesystem and network permissions. Run untrusted adapters in a separate container/VM with least privilege and network restrictions.
 
 ## Install and run
 
