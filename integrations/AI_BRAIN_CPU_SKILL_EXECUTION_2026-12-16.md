@@ -60,3 +60,15 @@ The portable skill and adapter bridge are committed to the existing feature bran
 4. Run the full HTC stress matrix against the real backend.
 5. Review PR #6; merge only after explicit approval and successful checks.
 6. Deploy only to an explicitly selected target with health check and rollback evidence.
+
+
+## Additional source-recovery audit — 2026-12-16
+
+Before declaring the CPU source unavailable, I searched the connected GitHub account and recovered likely historical bundles:
+
+- Inspected the default-branch trees of all 35 visible `Zygros` repositories for paths containing AI-brain/CPU/interpreter/register indicators. No exact `ai_brain_cpu.py` or hardened test file path was found.
+- Inspected all 20 branches in `Zygros/ZYGROS-PRIME` for the exact CPU-source path patterns. No matching tracked path was found.
+- Created an isolated read-only audit branch in `Zygros/ZYGROS-PRIME` and ran GitHub Actions workflow [#49830370563](https://github.com/Zygros/ZYGROS-PRIME/actions/runs/49830370563). It inspected 36 selected system archives, including CSI, ZAAI, PRAX PRIME, Phoenix, knowledge-system, and bridge bundles. Result: **36 archives scanned, zero matching source/test files**. No archive member was executed.
+- The audit artifact was retrieved and its JSON report checked; all 36 selected paths were present and marked SCANNED, with zero candidates.
+
+This narrows the source-recovery search but is not proof that the code does not exist anywhere: other archives in the repositories, other repositories' archives, and the local A17 device have not been exhaustively unpacked. The hardened CPU source remains a required dependency for true end-to-end execution.
