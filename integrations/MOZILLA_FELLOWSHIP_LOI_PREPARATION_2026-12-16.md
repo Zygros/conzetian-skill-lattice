@@ -79,7 +79,7 @@ The applicant must personally enter and verify:
 
 **Target users (50 words max):** Candidate group to validate with real people: small nonprofits, civic-tech organizations, community groups, and independent developers that cannot afford dedicated AI security/audit teams.
 
-**Traction to date (50 words max):** Report only evidence that can be linked and opened. Current verified evidence is a public skill/runner package with 39 passing repository tests. Do not claim live users, paying customers, deployed CPU, or external pilots without evidence.
+**Traction to date (50 words max):** Report only evidence that can be linked and opened. Current verified evidence is a public skill/runner package with 42 passing repository tests. Do not claim live users, paying customers, deployed CPU, or external pilots without evidence.
 
 **Primary outputs:** Technology platform/tool; educational resources; open methodologies and test fixtures.
 
