@@ -152,13 +152,13 @@ class MissionRunner:
             step_id, action = step.get("id"), step.get("action")
             if not isinstance(step_id, str) or not step_id or step_id in seen:
                 raise MissionError("step ids must be unique non-empty strings")
-            if action not in self.actions:
+            if not isinstance(action, str) or action not in self.actions:
                 raise MissionError(f"action is not allowlisted: {action!r}")
             inputs = step.get("input", {})
             deps = step.get("depends_on", [])
             if not isinstance(inputs, dict) or not isinstance(deps, list):
                 raise MissionError("step input must be an object and depends_on a list")
-            if any(dep not in seen for dep in deps):
+            if any(not isinstance(dep, str) or dep not in seen for dep in deps):
                 raise MissionError("dependencies must reference earlier steps")
             seen.add(step_id)
 
