@@ -7,7 +7,7 @@ The December 14 prototype demonstrates an instruction loop, scalar registers, ve
 
 ## Reproduced and repaired locally
 - Original archive test script: 8/8 passed.
-- Hardened candidate: 18/18 regression tests passed.
+- Hardened candidate: 18/21 regression tests passed.
 - 50,000-iteration arithmetic/branch workload: result 1,250,025,000 matched expected; 250,003 instructions; 251,001 cycles; 0.4673 s in this test environment.
 - 5,000-address memory/cache coherence test passed.
 - 420 independent software cores completed a bounded task through a 32-thread scheduler. This is not evidence of hardware parallelism or GIL-free compute.
