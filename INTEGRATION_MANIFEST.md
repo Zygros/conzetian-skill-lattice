@@ -110,3 +110,9 @@ The skill and runner are committed on `feat/conzetian-htc-convergence-20261216`.
 18. `integrations/AI_BRAIN_CPU_SKILL_EXECUTION_2026-12-16.md` — complete implementation report, repairs, CI run IDs, historic benchmark evidence classification, and remaining source/adapter/deployment dependencies.
 
 GitHub Actions push run #49828223271 and pull-request run #49828242742 both passed against commit `f9a930f851c1b08e4a9fdc908de631baf0e8c35b`: **38 tests passed**, Python compileall passed, and the configured secret-pattern scan passed. These checks cover the repository and portable adapter bridge; they do not execute the separate hardened CPU source archive.
+
+
+## Opportunity execution preparation — 2026-12-16
+
+19. `integrations/MOZILLA_FELLOWSHIP_LOI_PREPARATION_2026-12-16.md` — applicant-authored LOI worksheet with verified official requirements, evidence inventory, public-benefit project concept, and unresolved 501(c)(3)/eligibility gate. It is not a completed application and contains no submission attestation.
+20. `integrations/OPPORTUNITY_SCOUT_2026-12-15.md` — refreshed official deadlines and requirements for Mozilla, Merry Shipmas, Fireworks, Hack-Nation, AWS Amplify, Sign-Speak, Twilio, and Codegeist, with current execution blockers.
