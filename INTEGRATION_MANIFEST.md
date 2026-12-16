@@ -93,3 +93,12 @@ The additions are on branch `feat/conzetian-htc-convergence-20261216`. The harde
 ## Cascade Execution Report — 2026-12-15/16
 
 13. `integrations/CONZETIAN_CASCADE_EXECUTION_REPORT_2026-12-15.md` — consolidated branch-level repairs, commit references, hosted CI evidence, HTC results, opportunity scouting, and deployment boundaries.
+
+
+## Portable AI-Brain CPU Agent Skill — 2026-12-16
+
+14. `skills/ai-brain-cpu/SKILL.md` — portable Frontier AI Agent Skill defining CPU capability boundaries, evidence levels, bounded HTC stress rings, and vendor-neutral adoption instructions.
+15. `skills/ai-brain-cpu/runner.py` — standard-library JSON process bridge with explicit protocol version, bounded execution arguments, output validation, SHA-256 workload/result receipts, no shell invocation, and a restricted environment allowlist.
+16. `tests/test_ai_brain_cpu_runner.py` — regression tests for protocol identity, limits, successful adapter handshake, malformed output, adapter failure, timeout, oversized output, request-ID mismatch, and credential-environment isolation.
+
+The skill and runner are committed on `feat/conzetian-htc-convergence-20261216`. The runner is tested against a controlled protocol stub; this does not constitute execution of the original CPU implementation. The hardened CPU source and its original 21-test suite remain a separate local artifact pending source import and adapter implementation.
