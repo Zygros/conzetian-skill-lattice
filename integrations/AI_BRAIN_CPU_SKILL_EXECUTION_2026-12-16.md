@@ -3,7 +3,7 @@
 **Date:** 2026-12-16  
 **Repository:** `Zygros/conzetian-skill-lattice`  
 **Branch:** `feat/conzetian-htc-convergence-20261216`  
-**Verified implementation commit:** `9b923862fab82a554a5c1f5053a041d5496cae98`  
+**Verified implementation commit:** `d20bfa18e216590414b384ef07686c2dae1cb75e`  
 **Pull request:** [#6 — feat: add Conzetian HTC convergence and AI-Brain integration](https://github.com/Zygros/conzetian-skill-lattice/pull/6) (open, draft, unmerged)
 
 ## User objective
@@ -27,9 +27,9 @@ Package the Conzetian AI-Brain CPU as a portable, runnable skill that Frontier A
 
 ## Verification actually completed
 
-- GitHub Actions push run **#49830786784**: success.
-- GitHub Actions pull-request run **#49830798400**: success.
-- Both runs report **42 passed, 0 failed** in 0.35 seconds in both push and pull-request workflows.
+- GitHub Actions push run **#49831330477**: success.
+- GitHub Actions pull-request run **#49831342760**: success.
+- Both runs report **42 passed, 0 failed** in 0.46 seconds (push) and 0.44 seconds (pull request).
 - Python compileall passed.
 - Configured language checks passed/skipped where no project manifests applied.
 - Configured secret-pattern scan passed; this is not a full security audit.
@@ -86,3 +86,6 @@ Repairs:
 - Added regression cases for tampered input/output receipts and incomplete execution.
 
 The first intermediate runner-only commit failed three old fixture tests because the fixtures did not yet implement the stricter receipt contract. The fixtures were corrected in the following commit; the final push and pull-request workflows both passed **42/42**.
+
+
+The runner also isolates the child process's default home and temporary directories using a fresh temporary directory and a restricted environment allowlist. A regression test confirms that cloud/API environment variables and the host HOME are not inherited. This does **not** create an OS sandbox: the adapter still has the caller's filesystem and network permissions. Untrusted adapters must run in a separate container/VM with least privilege and network restrictions.
