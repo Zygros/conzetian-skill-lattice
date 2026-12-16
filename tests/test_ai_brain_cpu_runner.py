@@ -21,30 +21,36 @@ RunnerError = runner.RunnerError
 build_request = runner.build_request
 invoke = runner.invoke
 
+GOOD_ADAPTER = """\
+import hashlib, json, sys
+request = json.load(sys.stdin)
+canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+result = {"completed": True}
+receipt = {
+    "source_commit": None,
+    "input_sha256": hashlib.sha256(canonical(request["payload"])).hexdigest(),
+    "output_sha256": hashlib.sha256(canonical(result)).hexdigest(),
+}
+print(json.dumps({
+    "protocol": request["protocol"], "request_id": request["request_id"],
+    "ok": True, "backend": "test-adapter",
+    "capabilities": ["health", "execute"],
+    "result": result, "receipt": receipt,
+}))
+"""
+
 
 class RunnerContractTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.adapter = Path(self.temp.name) / "adapter.py"
-        self.adapter.write_text(
-            """\
-import json, sys
-r = json.load(sys.stdin)
-print(json.dumps({
-    "protocol": r["protocol"], "request_id": r["request_id"],
-    "ok": True, "backend": "test-adapter",
-    "capabilities": ["health", "execute"],
-    "result": {"completed": True}, "receipt": {"source_commit": None}
-}))
-""",
-            encoding="utf-8",
-        )
+        self.adapter.write_text(GOOD_ADAPTER, encoding="utf-8")
 
     def tearDown(self):
         self.temp.cleanup()
 
-    def request(self, max_output_bytes=4096):
-        return build_request("health", {}, 2, 100, max_output_bytes)
+    def request(self, max_output_bytes=4096, operation="health"):
+        return build_request(operation, {}, 2, 100, max_output_bytes)
 
     def test_skill_frontmatter_and_package_shape(self):
         skill_path = RUNNER_PATH.parent / "SKILL.md"
@@ -73,25 +79,15 @@ print(json.dumps({
 
     def test_rejects_wrong_request_id(self):
         self.adapter.write_text(
-            """\
-import json, sys
-r = json.load(sys.stdin)
-r["request_id"] = "wrong"
-r.update(ok=True, backend="fake", result={}, receipt={})
-print(json.dumps(r))
-""", encoding="utf-8")
+            GOOD_ADAPTER.replace('"request_id": request["request_id"]', '"request_id": "wrong"'),
+            encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "request_id mismatch"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
     def test_rejects_wrong_protocol(self):
         self.adapter.write_text(
-            """\
-import json, sys
-r = json.load(sys.stdin)
-r["protocol"] = "wrong"
-r.update(ok=True, backend="fake", result={}, receipt={})
-print(json.dumps(r))
-""", encoding="utf-8")
+            GOOD_ADAPTER.replace('"protocol": request["protocol"]', '"protocol": "wrong"'),
+            encoding="utf-8")
         with self.assertRaisesRegex(RunnerError, "protocol mismatch"):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
 
@@ -142,18 +138,37 @@ print(json.dumps({
         self.assertEqual(json.loads(output.getvalue())["backend"], "test-adapter")
 
     def test_adapter_does_not_inherit_cloud_secret_variables(self):
-        self.adapter.write_text(
-            """\
-import json, os, sys
-r = json.load(sys.stdin)
-assert "OPENAI_API_KEY" not in os.environ
-print(json.dumps({
-    "protocol": r["protocol"], "request_id": r["request_id"],
-    "ok": True, "backend": "isolated", "result": {}, "receipt": {}
-}))
-""", encoding="utf-8")
+        env_adapter = GOOD_ADAPTER.replace(
+            "request = json.load(sys.stdin)",
+            "request = json.load(sys.stdin)\nassert 'OPENAI_API_KEY' not in __import__('os').environ"
+        )
+        self.adapter.write_text(env_adapter, encoding="utf-8")
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-leak"}):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
+
+    def test_rejects_tampered_input_receipt(self):
+        bad = GOOD_ADAPTER.replace(
+            '"input_sha256": hashlib.sha256(canonical(request["payload"])).hexdigest()',
+            '"input_sha256": "0" * 64'
+        )
+        self.adapter.write_text(bad, encoding="utf-8")
+        with self.assertRaisesRegex(RunnerError, "input_sha256"):
+            invoke([sys.executable, str(self.adapter)], self.request(), 2)
+
+    def test_rejects_tampered_output_receipt(self):
+        bad = GOOD_ADAPTER.replace(
+            '"output_sha256": hashlib.sha256(canonical(result)).hexdigest()',
+            '"output_sha256": "0" * 64'
+        )
+        self.adapter.write_text(bad, encoding="utf-8")
+        with self.assertRaisesRegex(RunnerError, "output_sha256"):
+            invoke([sys.executable, str(self.adapter)], self.request(), 2)
+
+    def test_rejects_incomplete_execution(self):
+        bad = GOOD_ADAPTER.replace('result = {"completed": True}', 'result = {"completed": False}')
+        self.adapter.write_text(bad, encoding="utf-8")
+        with self.assertRaisesRegex(RunnerError, "completed execution"):
+            invoke([sys.executable, str(self.adapter)], self.request(operation="execute"), 2)
 
 
 if __name__ == "__main__":
