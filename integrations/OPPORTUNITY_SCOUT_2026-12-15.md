@@ -6,10 +6,11 @@ Observation date: 2026-12-15 Pacific Time. Deadlines below are copied from the l
 
 - Letter of Intent deadline: **December 17, 2026, 11:59 PM Pacific (UTC-8)**. Late submissions and extensions are not accepted.
 - The Fellowship funds individuals, not teams. A U.S.-based 501(c)(3) must be able to receive the funding. U.S. citizenship or permanent residency is not required.
+- Track II: Independent Fellows is the stronger structural fit for a self-directed sovereign-AI/public-infrastructure project and advertises USD 125,000 total (USD 100,000 stipend plus USD 25,000 project budget). Track I Embedded Fellows advertises USD 100,000 total and works through a listed host organization.
 - A wireframe or idea can qualify, but the proposal needs a credible path to a prototype or working public-benefit tool. Outputs must be independently usable, openly available, and not dependent on purchasing a commercial product.
 - Fit hypothesis: propose the open, user-controlled Conzetian capability/evidence architecture as a public-interest technical tool, not as an assertion of autonomous sentience or unverified performance. Lead with demonstrable source code, evidence-led verification, data ownership, and a specific public user problem.
 - Immediate deliverable: one concise LOI with a public repository/demo, a defined beneficiary group, a concrete problem, a measurable 12-month outcome, and a sustainability path.
-- Official sources: [Application FAQs](https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/faqs/) and [Letter of Intent form](https://mozillafoundation.tfaforms.net/wf/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6InYyIn0.eyJ3b3JrZmxvd1Nlc3Npb25JZCI6IjIwNmIwMTA4LWMwOTgtNDBhZC04NjMzLWI5MTE3Y2Q3YmU4MCIsIm5vbmNlIjoiWmxzRENndnJJUWNUZ0FHVlZMck5hMUhMVnRwR2ZvTVclM0FjMjllZGU0MTg1Yjc2MGNkMjNiOWM4M2E0YTJjZDQ1NCIsImV2ZW50IjoiZm9ybS52aWV3LmRpc3BsYXkiLCJleHBpcmVzIjoxNzk5NTY0NDcyfQ.SgXRBw6hH3MQ5JxrZNR13b_ahTHc9t0HHC4WBD8IN-o).
+- Official sources: [Call for Applications](https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/) and [Application FAQs](https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/faqs/).
 
 ## Priority 2 — Merry Shipmas 2026
 
