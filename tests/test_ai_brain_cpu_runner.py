@@ -139,13 +139,13 @@ print(json.dumps({
 
     def test_adapter_does_not_inherit_cloud_secret_variables(self):
         host_home = str(Path.home())
-        env_adapter = GOOD_ADAPTER.replace(
-            "import hashlib, json, sys\n",
-            "import hashlib, json, sys\n"
-            "import os\n"
-            "assert 'OPENAI_API_KEY' not in os.environ\n"
-            + "assert os.environ.get('HOME') != " + repr(host_home) + "\n"
+        insert = (
+            "request = json.load(sys.stdin)" + chr(10)
+            + "import os" + chr(10)
+            + "assert 'OPENAI_API_KEY' not in os.environ" + chr(10)
+            + f"assert os.environ.get('HOME') != {host_home!r}"
         )
+        env_adapter = GOOD_ADAPTER.replace("request = json.load(sys.stdin)", insert)
         self.adapter.write_text(env_adapter, encoding="utf-8")
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-leak"}):
             invoke([sys.executable, str(self.adapter)], self.request(), 2)
