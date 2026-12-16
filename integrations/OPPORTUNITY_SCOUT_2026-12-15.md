@@ -354,3 +354,16 @@ Observation date/time: 2026-12-16 08:40 Pacific. No applications, partner commit
 - **Codegeist publicity review:** Official Rules allow use of entrant name/likeness/voice/image for promotion during the hackathon and three years thereafter. Owner should review the publicity and IP terms before submitting. Official source: https://codegeist2026.devpost.com/rules
 
 These clarifications supersede any shorthand in earlier sections. No registration or terms acceptance occurred.
+
+
+## Additional prize and credit verification — 2026-12-16 08:47 Pacific
+
+### Merry Shipmas exact prize allocation
+
+The current Builder Rules list a total prize pool of **USD 10,400**, made up of USD 7,400 cash, USD 1,500 Nebius credits and USD 1,500 Founder Institute mentorship value. The detailed awards are: Fetch.ai challenge $1,500 cash ($1,000 first / $500 second); Linq challenge $2,000 cash ($1,500 first / $500 second); People's Choice $500 cash; Shelled AI Power-Up $700 cash; Luxor Agent Cloud Power-Up $400 cash; Local Winners $1,000 cash total ($200 each at five hubs); Community Cup $800 cash; Judge's Prize $500 cash; Nebius Token Factory credits $1,500 ($1,000 / $500); Founder Institute mentorship valued at $1,500. Open Build's main reward is a symbolic $5 coffee, not a $5 cash award; Open Build can also be eligible for cross-project awards. A public live link and the per-project 2/2/1 feedback gate remain required. San Francisco's in-person hub took place December 12; online participation remains available. Official source: https://www.merryshipmas.com/rules
+
+### AWS Activate credit-tier clarification
+
+The current official AWS Activate page states: Activate Founders is self-funded and starts at USD 1,000, with select participants eligible for up to USD 5,000; Activate Portfolio offers up to USD 200,000 and requires an Activate Provider Organization ID; AI-startup credits above USD 200,000 are invite-only after Activate Portfolio. General eligibility: pre-Series B, founded within ten years, AWS account on Paid Tier, and new to Activate or requesting more credits than previously received. Applications are linked to an AWS Builder ID and AWS account, with AWS stating a typical 5–10 business-day response. This is not the Amplify Your Ideas contest and not an automatic award. Official source: https://aws.amazon.com/startups/credits/
+
+No new registrations, credit applications, paid usage or account actions were performed.
