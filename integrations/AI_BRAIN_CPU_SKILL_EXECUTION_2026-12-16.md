@@ -3,7 +3,7 @@
 **Date:** 2026-12-16  
 **Repository:** `Zygros/conzetian-skill-lattice`  
 **Branch:** `feat/conzetian-htc-convergence-20261216`  
-**Verified implementation commit:** `649711926c4583f552ce4410736fadeaed796969`  
+**Verified implementation commit:** `9b923862fab82a554a5c1f5053a041d5496cae98`  
 **Pull request:** [#6 — feat: add Conzetian HTC convergence and AI-Brain integration](https://github.com/Zygros/conzetian-skill-lattice/pull/6) (open, draft, unmerged)
 
 ## User objective
@@ -27,9 +27,9 @@ Package the Conzetian AI-Brain CPU as a portable, runnable skill that Frontier A
 
 ## Verification actually completed
 
-- GitHub Actions push run **#49828796012**: success.
-- GitHub Actions pull-request run **#49828809870**: success.
-- Both runs report **39 passed, 0 failed** in 0.32 seconds (push) and 0.30 seconds (pull request).
+- GitHub Actions push run **#49830786784**: success.
+- GitHub Actions pull-request run **#49830798400**: success.
+- Both runs report **42 passed, 0 failed** in 0.35 seconds in both push and pull-request workflows.
 - Python compileall passed.
 - Configured language checks passed/skipped where no project manifests applied.
 - Configured secret-pattern scan passed; this is not a full security audit.
@@ -72,3 +72,17 @@ Before declaring the CPU source unavailable, I searched the connected GitHub acc
 - The audit artifact was retrieved and its JSON report checked; all 36 selected paths were present and marked SCANNED, with zero candidates.
 
 This narrows the source-recovery search but is not proof that the code does not exist anywhere: other archives in the repositories, other repositories' archives, and the local A17 device have not been exhaustively unpacked. The hardened CPU source remains a required dependency for true end-to-end execution.
+
+
+## Additional hardening after HTC review
+
+A second-pass audit found that the first adapter runner only recorded locally recomputed hashes but did not compare them with the adapter's claimed receipt, and did not require execute/benchmark results to declare completion. This could have allowed a backend to return a mismatched provenance receipt or a partial result in a success-shaped response.
+
+Repairs:
+- Runner now recomputes canonical SHA-256 for the submitted payload and returned result and rejects either adapter receipt hash if it differs.
+- It validates the source commit field (null or full 40–64 digit hexadecimal commit).
+- It requires a list of string capabilities.
+- It requires `completed: true` for execute and benchmark operations.
+- Added regression cases for tampered input/output receipts and incomplete execution.
+
+The first intermediate runner-only commit failed three old fixture tests because the fixtures did not yet implement the stricter receipt contract. The fixtures were corrected in the following commit; the final push and pull-request workflows both passed **42/42**.
