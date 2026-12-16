@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from scripts.validate_skill_frontmatter import validate_skill_text
+
 RUNNER_PATH = Path(__file__).resolve().parents[1] / "skills" / "ai-brain-cpu" / "runner.py"
 SPEC = importlib.util.spec_from_file_location("conzetian_ai_brain_cpu_runner", RUNNER_PATH)
 runner = importlib.util.module_from_spec(SPEC)
@@ -43,6 +45,13 @@ print(json.dumps({
 
     def request(self, max_output_bytes=4096):
         return build_request("health", {}, 2, 100, max_output_bytes)
+
+    def test_skill_frontmatter_and_package_shape(self):
+        skill_path = RUNNER_PATH.parent / "SKILL.md"
+        skill_text = skill_path.read_text(encoding="utf-8")
+        self.assertEqual(validate_skill_text(skill_text, str(skill_path)), [])
+        self.assertLess(len(skill_text.splitlines()), 500)
+        self.assertEqual(skill_path.parent.name, "ai-brain-cpu")
 
     def test_build_request_is_bounded_and_versioned(self):
         req = self.request()
