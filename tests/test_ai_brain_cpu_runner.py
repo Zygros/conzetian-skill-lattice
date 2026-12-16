@@ -138,9 +138,12 @@ print(json.dumps({
         self.assertEqual(json.loads(output.getvalue())["backend"], "test-adapter")
 
     def test_adapter_does_not_inherit_cloud_secret_variables(self):
+        host_home = str(Path.home())
         env_adapter = GOOD_ADAPTER.replace(
             "request = json.load(sys.stdin)",
-            "request = json.load(sys.stdin)\nassert 'OPENAI_API_KEY' not in __import__('os').environ"
+            "request = json.load(sys.stdin)\\n"
+            "assert 'OPENAI_API_KEY' not in __import__('os').environ\\n"
+            + "assert __import__('os').environ.get('HOME') != " + repr(host_home)
         )
         self.adapter.write_text(env_adapter, encoding="utf-8")
         with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-leak"}):
