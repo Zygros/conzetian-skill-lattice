@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import uuid
@@ -104,11 +105,27 @@ def invoke(adapter: list[str], request: dict[str, Any], timeout: float) -> dict[
         raise RunnerError("adapter response missing backend name")
     if not isinstance(response.get("result"), dict):
         raise RunnerError("adapter result must be a JSON object")
+    capabilities = response.get("capabilities")
+    if not isinstance(capabilities, list) or any(not isinstance(item, str) for item in capabilities):
+        raise RunnerError("adapter capabilities must be a list of strings")
+    if request["operation"] in {"execute", "benchmark"} and response["result"].get("completed") is not True:
+        raise RunnerError("adapter did not report a completed execution")
     receipt = response.get("receipt")
-    if not isinstance(receipt, dict):
-        raise RunnerError("adapter response missing receipt")
-    receipt["input_sha256_expected"] = hashlib.sha256(_canonical(request["payload"])).hexdigest()
-    receipt["output_sha256_observed"] = hashlib.sha256(_canonical(response["result"])).hexdigest()
+    if not isinstance(receipt, dict) or "source_commit" not in receipt:
+        raise RunnerError("adapter response missing provenance receipt")
+    source_commit = receipt.get("source_commit")
+    if source_commit is not None and (
+        not isinstance(source_commit, str) or re.fullmatch(r"[0-9a-fA-F]{40,64}", source_commit) is None
+    ):
+        raise RunnerError("receipt source_commit must be null or a full hexadecimal commit hash")
+    input_hash = hashlib.sha256(_canonical(request["payload"])).hexdigest()
+    output_hash = hashlib.sha256(_canonical(response["result"])).hexdigest()
+    if receipt.get("input_sha256") != input_hash:
+        raise RunnerError("receipt input_sha256 does not match the submitted payload")
+    if receipt.get("output_sha256") != output_hash:
+        raise RunnerError("receipt output_sha256 does not match the returned result")
+    receipt["input_sha256_expected"] = input_hash
+    receipt["output_sha256_observed"] = output_hash
     return response
 
 
