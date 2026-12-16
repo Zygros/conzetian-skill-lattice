@@ -52,7 +52,10 @@ Observation date: 2026-12-15 Pacific Time. Deadlines below are copied from the l
 
 - Submission deadline: **January 25, 2027, 5:00 PM Pacific**.
 - Devpost advertises USD 30,000 cash prizes. Adults of legal majority may participate, subject to the official exclusions.
-- Fit hypothesis: a voice interface for one specific ConZy workflow, with transparent tool permissions, spoken confirmations for consequential actions, and verifiable receipts.
+- Required project: a real-time interactive voice AI agent using Twilio Conversation Relay, Agent Connect, Media Streams, or Elastic SIP; it must provide a dialable phone number or an outbound-call trigger.
+- Submission requires a public open-source repository with a detectable license, a working project, a description, and a YouTube demo under three minutes showing the project running on its intended device/platform.
+- Existing projects must be significantly modified during the hackathon period; explain exactly what changed after December 1, 2026.
+- Fit hypothesis: a voice interface for one specific ConZy workflow, with transparent tool permissions, spoken confirmations for consequential actions, and verifiable receipts. The project must be a real-time call workflow, not only a chat UI.
 - Official sources: [Official Rules](https://twilio.devpost.com/rules) and [Event page](https://twilio.devpost.com/).
 
 ## Execution order
