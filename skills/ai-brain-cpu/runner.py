@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Any
@@ -58,8 +59,8 @@ def build_request(operation: str, payload: Any, timeout: float,
 
 def _safe_environment() -> dict[str, str]:
     # Do not inherit API tokens, cloud credentials, or unrelated secrets.
-    allowed = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "HOME",
-               "LANG", "LC_ALL", "PYTHONIOENCODING", "PYTHONUTF8")
+    allowed = ("PATH", "SYSTEMROOT", "WINDIR", "LANG", "LC_ALL",
+               "PYTHONIOENCODING", "PYTHONUTF8")
     return {key: os.environ[key] for key in allowed if key in os.environ}
 
 
@@ -69,18 +70,28 @@ def invoke(adapter: list[str], request: dict[str, Any], timeout: float) -> dict[
     if any("\x00" in part for part in adapter):
         raise RunnerError("adapter command contains a NUL byte")
     try:
-        proc = subprocess.run(
-            adapter,
-            input=json.dumps(request, ensure_ascii=False),
-            text=True,
-            encoding="utf-8",
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=timeout,
-            check=False,
-            shell=False,
-            env=_safe_environment(),
-        )
+        env = _safe_environment()
+        with tempfile.TemporaryDirectory(prefix="ai-brain-cpu-adapter-") as scratch_home:
+            # Avoid inheriting host HOME and its default cloud/provider credential files.
+            env.update({
+                "HOME": scratch_home,
+                "USERPROFILE": scratch_home,
+                "TMPDIR": scratch_home,
+                "TEMP": scratch_home,
+                "TMP": scratch_home,
+            })
+            proc = subprocess.run(
+                adapter,
+                input=json.dumps(request, ensure_ascii=False),
+                text=True,
+                encoding="utf-8",
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=timeout,
+                check=False,
+                shell=False,
+                env=env,
+            )
     except subprocess.TimeoutExpired as exc:
         raise RunnerError(f"adapter exceeded {timeout:g}s timeout") from exc
     if proc.returncode != 0:
