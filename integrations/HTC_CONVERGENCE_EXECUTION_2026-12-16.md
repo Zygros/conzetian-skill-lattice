@@ -147,3 +147,17 @@ This hosted CI result validates the PR's current repository contents and configu
 
 
 The final three AI-Brain CPU tests were added after the first hardening pass: malformed DMA address/length values now raise a clean `MemoryBoundsError`, and failed instruction execution appends an error receipt before propagating the exception. Final hardened CPU result: **21/21 PASS**.
+
+
+## Independent hosted CI readback — 2026-12-16
+
+The branch head `8687193db1303d0f7c62d6bb284cf4b5eb88df7b` was checked against the GitHub Actions run attached to that exact commit.
+
+- Workflow: `Phoenix Audit`, run number 152, run ID `49718700823`.
+- Job `audit`: completed with conclusion `success`.
+- The job checked out the exact branch head, ran Python compileall, and ran pytest: **26 passed in 0.06s**.
+- The secret-pattern scan completed without a match for the configured AWS access-key, PEM/private-key-header, and GitHub-token patterns.
+- Conditional Node, Go, Rust, and Java commands were skipped because their project manifests were absent.
+- Maintenance warning: `actions/checkout@v4` targets Node.js 20 and is being forced to Node.js 24. It did not fail the run.
+
+This is hosted CI evidence for the committed branch contents only. It does not execute the separate local hardened AI-Brain CPU or HTC shell-guard candidates. The earlier zero-run readback was a point-in-time observation before this successful run became available.
