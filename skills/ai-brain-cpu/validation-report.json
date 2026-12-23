@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "artifact": "skills/ai-brain-cpu",
+  "observed_at": "2026-12-16",
+  "repository": "Zygros/conzetian-skill-lattice",
+  "branch": "feat/conzetian-htc-convergence-20261216",
+  "commit": "ceeb01ef175168b18b9042fe204e48c743ee6ba0",
+  "checks": [
+    {
+      "name": "GitHub Actions push workflow",
+      "run_id": 49831617852,
+      "status": "success",
+      "result": "42 pytest tests passed in 0.62s; Python compileall, configured language checks, and configured secret-pattern scan passed on the latest report commit."
+    },
+    {
+      "name": "GitHub Actions pull_request workflow",
+      "run_id": 49831539976,
+      "status": "success",
+      "result": "42 pytest tests passed in 0.38s; Python compileall, configured language checks, and configured secret-pattern scan passed on the immediately preceding code-identical commit."
+    }
+  ],
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 42,
+    "failed": 0,
+    "duration_seconds": 0.62,
+    "scope": "Entire repository test suite at the recorded commit, including the AI-Brain CPU adapter-runner contract tests."
+  },
+  "compile": {
+    "command": "python -m compileall -q . -x '(^|/)(.git|venv|.venv|node_modules)/'",
+    "status": "passed"
+  },
+  "secret_scan": {
+    "workflow_step": "Secret patterns",
+    "status": "passed",
+    "scope": "Configured high-confidence token/private-key regex patterns only; not a complete secret audit."
+  },
+  "source_cpu_engine": {
+    "status": "NOT_RUN",
+    "reason": "The hardened ai_brain_cpu.py source and original CPU test archive are not present in this repository branch or the accessible conversation/Library search results.",
+    "historical_evidence": "21/21 hardened regression tests, 5,000-address coherence, 420 bounded software workers, and 50,000-iteration arithmetic/branch workload are ARCHIVE-REPORTED from prior work, not reproduced by this CI run."
+  },
+  "deployment": {
+    "status": "NOT_DEPLOYED",
+    "reason": "This is an additive feature-branch skill package. No CPU backend adapter implementation, physical accelerator, public service, or production deployment was connected."
+  },
+  "source_recovery": {
+    "status": "NO_MATCH_IN_SELECTED_ARCHIVES",
+    "repository": "Zygros/ZYGROS-PRIME",
+    "branch": "audit/ai-brain-cpu-archive-recovery-20261216",
+    "workflow_run_id": 49830370563,
+    "workflow_url": "https://github.com/Zygros/ZYGROS-PRIME/actions/runs/49830370563",
+    "archives_scanned": 36,
+    "candidate_files": 0,
+    "scan_method": "Read-only archive inspection in GitHub Actions; no extracted code was executed. Checked exact CPU filenames and historical benchmark/capability markers in nested ZIP/TAR members.",
+    "limitation": "This covered 36 selected system archives, not every archive across all repositories. Other archive bundles and external/local A17 files remain uninspected."
+  },
+  "adapter_integrity": {
+    "receipt_validation": "Runner recomputes canonical JSON SHA-256 for payload and result, then rejects mismatched adapter-provided hashes.",
+    "completion_validation": "execute and benchmark operations require result.completed === true.",
+    "provenance_validation": "source_commit must be null or a 40–64 character hexadecimal commit hash.",
+    "regression_tests_added": 3,
+    "environment_isolation": "Adapter receives a fresh temporary HOME/USERPROFILE/TMP directory and a restricted environment allowlist; test verifies cloud/API environment secrets and host HOME are not inherited.",
+    "sandbox_boundary": "Not an OS sandbox. Child process still has caller filesystem and network permissions; untrusted adapters require a separate container/VM and least-privilege policy."
+  }
+}
